@@ -5,7 +5,7 @@ export const achievements = [
     category: "AWARD",
     year: "2025",
     description: "Received the Best Student Volunteer Award 2025 on the occasion of IEEE Foundation Day at Sri Sairam Engineering College. The recognition reflects dedication, teamwork, and contribution to IEEE activities throughout the year.",
-    images: ["Public/Award.png"],
+    images: ["/Award.png"],
     iconName: "Award",
     color: "text-amber-500"
   },
@@ -15,7 +15,7 @@ export const achievements = [
     subtitle: "Bureau of Indian Standards (BIS)",
     category: "ACHIEVEMENT",
     description: "Secured Second Place in the Mock Committee competition organized by the Bureau of Indian Standards (BIS), presenting a discussion on Culture and Heritage. Received a ₹750 cash prize and gained valuable experience in teamwork, discussion, strategy, and execution.",
-    images: ["/Public/Prize.png"],
+    images: ["/Prize.png"],
     iconName: "Trophy",
     color: "text-blue-500",
     highlights: [
@@ -30,7 +30,7 @@ export const achievements = [
     category: "HACKATHON",
     year: "2025",
     description: "Secured Second Prize in “Skill Forge: Spark Innovation”, a 6-hour hackathon conducted by the Skill Development Club at Sri Sairam Engineering College.",
-    images: ["Public/hackathon 1.png", "Public/hackathon 2.png"],
+    images: ["/hackathon%201.png", "/hackathon%202.png"],
     iconName: "Trophy",
     color: "text-blue-500"
   }
