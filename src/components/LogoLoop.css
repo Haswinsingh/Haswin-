@@ -1,0 +1,50 @@
+.logo-loop-container {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 20px 0;
+}
+
+.logo-loop-track {
+  display: flex;
+  white-space: nowrap;
+  width: max-content;
+  will-change: transform;
+}
+
+.logo-loop-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px; /* space between icon and text */
+  transition: transform 0.3s ease;
+  cursor: default;
+}
+
+.logo-loop-item.scale-on-hover:hover {
+  transform: scale(1.15);
+}
+
+.logo-loop-item span {
+  font-weight: 500;
+  /* theme colors applied via tailwind in component */
+}
+
+.fade-edges {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}

@@ -1,0 +1,81 @@
+export const projects = [
+  {
+    id: 1,
+    title: "EV Secura",
+    category: "EMBEDDED SYSTEMS • IoT • SAFETY",
+    image: "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1772&q=80",
+    shortDescription: "Intelligent Electric Vehicle Safety System",
+    fullDescription: "EV Secura is an intelligent safety system for electric vehicles designed to detect potential hazards such as battery overheating, gas leakage, abnormal temperature, and other critical conditions. It provides real-time monitoring and alerts to improve EV safety and help prevent accidents.",
+    problem: "Electric vehicles can face hazards such as battery overheating or gas leaks which may lead to catastrophic failures if not detected early.",
+    solution: "EV Secura detects potential hazards like abnormal temperatures and gas leakages, providing real-time monitoring and immediate alerts to the driver.",
+    technologies: ["Arduino", "Embedded Systems", "Temperature Sensor", "Gas Sensor", "LCD Display", "Buzzer & Alert System", "C/C++", "IoT", "Real-Time Monitoring"],
+    features: [
+      "Real-time temperature monitoring",
+      "Gas/leakage detection",
+      "Battery status monitoring",
+      "Automatic safety alerts",
+      "LCD-based status display",
+      "Audible warning through buzzer",
+      "Low-cost and scalable safety solution"
+    ],
+    challenges: "Integrating multiple sensors and ensuring real-time responsive alerts without delays on the embedded hardware.",
+    learnings: "Deepened understanding of embedded C/C++, sensor calibration, and real-time hardware constraints.",
+    github: "COMING SOON",
+    liveDemo: "COMING SOON"
+  },
+  {
+    id: 2,
+    title: "JAMFREE",
+    category: "FULL-STACK • SMART CITY • TRAFFIC MANAGEMENT",
+    image: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80",
+    shortDescription: "Smart Traffic Management System",
+    fullDescription: "JAMFREE is a smart traffic management system designed to help reduce traffic congestion and improve road transportation efficiency. It focuses on monitoring traffic conditions and providing an efficient solution for managing crowded roads.",
+    problem: "Urban traffic congestion leads to wasted time, increased emissions, and inefficient road usage.",
+    solution: "A smart management system that monitors real-time traffic conditions and provides data-driven routing and traffic flow management.",
+    technologies: ["HTML", "CSS", "JavaScript", "React.js", "Node.js", "Express.js", "MongoDB", "REST API", "Real-Time Traffic Monitoring", "Responsive Web Design"],
+    features: [
+      "Real-time traffic monitoring",
+      "Traffic congestion detection",
+      "Smart traffic management",
+      "User-friendly dashboard",
+      "Responsive and interactive interface",
+      "Real-time data updates",
+      "Efficient traffic flow management",
+      "Scalable solution for smart cities"
+    ],
+    challenges: "Managing real-time data flow and presenting it effectively on a live interactive dashboard.",
+    learnings: "Gained experience in full-stack architecture, REST APIs, and responsive design for live dashboards.",
+    github: "COMING SOON",
+    liveDemo: "COMING SOON"
+  },
+  {
+    id: 3,
+    title: "Script Engine",
+    category: "FULL-STACK • PRODUCTIVITY • SCRIPTWRITING",
+    image: "https://images.unsplash.com/photo-1542204165-65bf26472b9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80",
+    shortDescription: "Web-Based Scriptwriting & Storyboarding Platform",
+    fullDescription: "Script Engine is a web-based scriptwriting and storyboarding platform that enables users to create, organize, format, and visualize scripts through an intuitive and responsive interface.",
+    problem: "Writers often struggle with complex formatting rules and organizing scenes cohesively across different devices.",
+    solution: "A seamless web platform that automates formatting, integrates storyboarding, and provides interactive organization tools.",
+    technologies: ["React.js", "JavaScript", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "REST API"],
+    features: [
+      "Structured script editor",
+      "Scene management",
+      "Character management",
+      "Action and dialogue management",
+      "Automatic project saving",
+      "Storyboard management",
+      "Scene organization",
+      "PDF preview and export",
+      "Responsive desktop and mobile UI",
+      "Sidebar navigation",
+      "Dark/Light theme",
+      "Zoom controls",
+      "Interactive formatting tools"
+    ],
+    challenges: "Implementing a highly interactive structured editor that maintains formatting natively.",
+    learnings: "Mastered React state management for complex text editors and automated layout calculations.",
+    github: "COMING SOON",
+    liveDemo: "COMING SOON"
+  }
+];

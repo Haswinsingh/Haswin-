@@ -1,0 +1,9 @@
+.scrambled-text-wrapper {
+  display: inline-block;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.hero-role-scramble {
+  display: inline-block;
+}
