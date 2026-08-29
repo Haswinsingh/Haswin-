@@ -45,8 +45,8 @@
   margin: 0;
   position: relative;
   z-index: 3;
-  color: white;
-  text-shadow: 0 1px 1px hsl(205deg 30% 10% / 0.2);
+  color: var(--nav-text);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
 }
 
 .gooey-nav-container nav ul li {
@@ -58,16 +58,24 @@
     color 0.3s ease,
     box-shadow 0.3s ease;
   box-shadow: 0 0 0.5px 1.5px transparent;
-  color: white;
+  color: var(--nav-text);
+}
+
+.gooey-nav-container nav ul li:hover {
+  color: var(--nav-text-hover);
 }
 
 /* Adjust colors for dark/light mode context if needed */
 .dark .gooey-nav-container nav ul li {
-  color: white;
+  color: var(--nav-text);
+}
+
+.dark .gooey-nav-container nav ul li:hover {
+  color: var(--nav-text-hover);
 }
 
 .dark .gooey-nav-container nav ul li.active {
-  color: black;
+  color: var(--nav-active-text);
 }
 
 .gooey-nav-container nav ul li a {
@@ -76,7 +84,7 @@
 }
 
 .gooey-nav-container nav ul li:focus-within:has(:focus-visible) {
-  box-shadow: 0 0 0.5px 1.5px white;
+  box-shadow: 0 0 0.5px 1.5px var(--nav-text);
 }
 
 .gooey-nav-container nav ul li::after {
@@ -92,7 +100,7 @@
 }
 
 .gooey-nav-container nav ul li.active {
-  color: black;
+  color: var(--nav-active-text);
   text-shadow: none;
 }
 
@@ -115,12 +123,12 @@
 }
 
 .gooey-nav-container .effect.text {
-  color: white;
+  color: var(--nav-text);
   transition: color 0.3s ease;
 }
 
 .gooey-nav-container .effect.text.active {
-  color: black;
+  color: var(--nav-active-text);
 }
 
 .gooey-nav-container .effect.filter {

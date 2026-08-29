@@ -60,9 +60,9 @@ const BorderGlow = ({
           background: `radial-gradient(${glowRadius * 8}px circle at ${position.x}px ${position.y}px, ${colors[0]} 0%, ${colors[1]} 50%, ${colors[2]} 100%, transparent 100%)`,
         }}
       />
-      <div 
+      <div
         className="border-glow-content"
-        style={{ 
+        style={{
           borderRadius: `${borderRadius}px`,
           backgroundColor: backgroundColor,
         }}

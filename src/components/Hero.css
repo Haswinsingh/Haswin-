@@ -29,9 +29,9 @@
   height: 100%;
   border-radius: 50%;
   padding: 10px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--border-glass);
   box-shadow: 0 0 30px rgba(59, 130, 246, 0.15), 0 0 80px rgba(59, 130, 246, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid var(--border-glass);
   z-index: 10;
 }
 
@@ -86,8 +86,8 @@
   gap: 12px;
   padding: 12px 20px 12px 12px;
   border-radius: 16px;
-  background: rgba(15, 23, 42, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-card-glass);
+  border: 1px solid var(--border-glass);
   backdrop-filter: blur(12px);
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
   white-space: nowrap;
@@ -115,7 +115,7 @@
 @media (max-width: 767px) {
   .hero-floating-card {
     --card-scale: 0.8;
-    backdrop-filter: blur(4px);
+    backdrop-filter: none;
   }
   .hero-card-hackathon { 
     top: -10%; 

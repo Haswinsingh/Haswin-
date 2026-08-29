@@ -163,7 +163,10 @@ const CircleGallery = ({
           // Dynamically map opacity and blur for depth field effect
           const opacity = useTransform(distance, [0, 70, 180], [1, 0.4, 0.05]);
           const blurValue = useTransform(distance, [0, 50, 180], [0, 2, 8]);
-          const filter = useTransform(blurValue, (b) => `blur(${b}px)`);
+          const filter = useTransform(blurValue, (b) => {
+            if (typeof window !== 'undefined' && window.innerWidth < 768) return 'none';
+            return `blur(${b}px)`;
+          });
 
           return (
             <motion.div

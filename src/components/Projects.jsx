@@ -21,41 +21,42 @@ const ProjectCard = ({ project, onClick }) => {
           src={project.image} 
           alt={project.title} 
           loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
         />
         <div className="absolute top-4 left-4 z-20">
-          <span className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm text-primary-600 dark:text-primary-400 text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
+          <span className="bg-[var(--bg-card)] backdrop-blur-sm text-[var(--accent)] text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
             {project.category}
           </span>
         </div>
       </div>
       
       <div className="p-6 flex flex-col flex-grow">
-        <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+        <h3 className="text-xl font-bold text-[var(--text-primary)] mb-2 hover:text-[var(--accent)] transition-colors">
           {project.title}
         </h3>
         
-        <p className="text-slate-600 dark:text-slate-400 text-sm mb-4 line-clamp-2">
+        <p className="text-[var(--text-secondary)] text-sm mb-4 line-clamp-2">
           {project.shortDescription}
         </p>
         
         <div className="flex flex-wrap gap-2 mb-6">
           {project.technologies.slice(0, 3).map(tech => (
-            <span key={tech} className="text-xs font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-md">
+            <span key={tech} className="text-xs font-medium text-[var(--text-secondary)] bg-[var(--pill-bg)] px-2.5 py-1 rounded-md">
               {tech}
             </span>
           ))}
           {project.technologies.length > 3 && (
-            <span className="text-xs font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-md">
+            <span className="text-xs font-medium text-[var(--text-secondary)] bg-[var(--pill-bg)] px-2.5 py-1 rounded-md">
               +{project.technologies.length - 3}
             </span>
           )}
         </div>
         
-        <div className="mt-auto flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800/50">
+        <div className="mt-auto flex items-center justify-between pt-4 border-t border-[var(--border-color)]">
           <div className="flex space-x-3">
             {project.github === "COMING SOON" ? (
-              <span className="text-slate-300 dark:text-slate-700 p-1 cursor-not-allowed" title="Source code coming soon">
+              <span className="text-[var(--text-muted)] p-1 cursor-not-allowed" title="Source code coming soon">
                 <Github size={20} />
               </span>
             ) : (
@@ -63,7 +64,7 @@ const ProjectCard = ({ project, onClick }) => {
                 href={project.github} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors p-1"
+                className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors p-1"
                 aria-label="GitHub Repository"
               >
                 <Github size={20} />
@@ -71,7 +72,7 @@ const ProjectCard = ({ project, onClick }) => {
             )}
             
             {project.liveDemo === "COMING SOON" ? (
-              <span className="text-slate-300 dark:text-slate-700 p-1 cursor-not-allowed" title="Live demo coming soon">
+              <span className="text-[var(--text-muted)] p-1 cursor-not-allowed" title="Live demo coming soon">
                 <ExternalLink size={20} />
               </span>
             ) : (
@@ -79,7 +80,7 @@ const ProjectCard = ({ project, onClick }) => {
                 href={project.liveDemo} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors p-1"
+                className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors p-1"
                 aria-label="Live Demo"
               >
                 <ExternalLink size={20} />
@@ -89,7 +90,7 @@ const ProjectCard = ({ project, onClick }) => {
           
           <button 
             onClick={() => onClick(project)}
-            className="text-primary-600 dark:text-primary-400 text-sm font-semibold flex items-center group/btn"
+            className="text-[var(--accent)] text-sm font-semibold flex items-center group/btn"
           >
             View Details 
             <ArrowRight size={16} className="ml-1 transform group-hover/btn:translate-x-1 transition-transform" />
@@ -105,7 +106,7 @@ const Projects = () => {
   const [selectedProject, setSelectedProject] = useState(null);
 
   return (
-    <section id="projects" className="section-padding bg-slate-50/50 dark:bg-slate-900/50 relative">
+    <section id="projects" className="section-padding bg-[var(--bg-secondary)] relative">
       <div className="container-custom">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -114,8 +115,8 @@ const Projects = () => {
           transition={{ duration: 0.5 }}
           className="mb-12 text-center"
         >
-          <h2 className="heading-2">Featured <span className="text-primary-600 dark:text-primary-400">Projects</span></h2>
-          <p className="text-slate-600 dark:text-slate-400">Building useful products with modern technologies.</p>
+          <h2 className="heading-2">Featured <span className="text-[var(--accent)]">Projects</span></h2>
+          <p className="text-[var(--text-secondary)]">Building useful products with modern technologies.</p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

@@ -41,16 +41,16 @@ function App() {
   const toggleTheme = () => setDarkMode(!darkMode);
 
   return (
-    <div className="app min-h-screen bg-slate-50 dark:bg-[#02020A] transition-colors duration-300 text-slate-900 dark:text-slate-50">
+    <div className="app min-h-screen bg-[var(--bg-primary)] transition-colors duration-300 text-[var(--text-primary)]">
       <div className="global-background">
         <div className="cursor-grid-layer">
           <CursorGrid
-            cellSize={70}
+            cellSize={isMobile ? 110 : 70}
             color={darkMode ? "#3B82F6" : "#2563EB"}
-            radius={isMobile ? 120 : 180}
+            radius={isMobile ? 100 : 180}
             falloff="smooth"
             holdTime={400}
-            fadeDuration={800}
+            fadeDuration={isMobile ? 400 : 800}
             lineWidth={1.2}
             maxOpacity={darkMode ? (isMobile ? 0.25 : 0.35) : (isMobile ? 0.35 : 0.45)}
             fillOpacity={darkMode ? 0.015 : 0.025}

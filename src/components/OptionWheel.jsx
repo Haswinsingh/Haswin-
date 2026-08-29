@@ -39,7 +39,7 @@ const OptionWheel = ({
   const audioUrlRef = useRef('');
   const lastTickRef = useRef(0);
   const [selectedIndex, setSelectedIndex] = useState(defaultSelected);
-  const [isDragging, setIsDragging] = useState(false);
+  // Removed isDragging state to prevent unnecessary re-renders on touch/pointer events
 
   const remPx = typeof window !== 'undefined' ? parseFloat(getComputedStyle(document.documentElement).fontSize) || 16 : 16;
 
@@ -175,7 +175,7 @@ const OptionWheel = ({
     if (!cfgRef.current.draggable) return;
     dragRef.current = { y: e.clientY, start: targetRef.current, id: e.pointerId };
     dragMovedRef.current = false;
-    setIsDragging(true);
+    if (rootRef.current) rootRef.current.classList.add('option-wheel--dragging');
   }, []);
 
   const handlePointerMove = useCallback(
@@ -195,7 +195,7 @@ const OptionWheel = ({
   const handlePointerEnd = useCallback(() => {
     if (!dragRef.current) return;
     dragRef.current = null;
-    setIsDragging(false);
+    if (rootRef.current) rootRef.current.classList.remove('option-wheel--dragging');
     if (dragMovedRef.current) applyTarget(targetRef.current, true);
   }, [applyTarget]);
 
@@ -245,7 +245,7 @@ const OptionWheel = ({
       role="listbox"
       tabIndex={0}
       aria-label="Option wheel"
-      className={`option-wheel${side === 'right' ? ' option-wheel--right' : ''}${isDragging ? ' option-wheel--dragging' : ''}${className ? ` ${className}` : ''}`}
+      className={`option-wheel${side === 'right' ? ' option-wheel--right' : ''}${className ? ` ${className}` : ''}`}
       style={{
         '--ow-text-color': textColor,
         '--ow-active-color': activeColor,

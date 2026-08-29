@@ -36,8 +36,8 @@ const Certifications = () => {
           transition={{ duration: 0.5 }}
           className="mb-8 md:mb-12 text-center"
         >
-          <h2 className="heading-2">Certifications & <span className="text-primary-600 dark:text-primary-400">Credentials</span></h2>
-          <p className="text-slate-600 dark:text-slate-400 max-w-2xl mt-4 mx-auto">
+          <h2 className="heading-2">Certifications & <span className="text-[var(--accent)]">Credentials</span></h2>
+          <p className="text-[var(--text-secondary)] max-w-2xl mt-4 mx-auto">
             A collection of my technical certifications, demonstrating my commitment to continuous learning and upskilling in modern technologies.
           </p>
         </motion.div>
@@ -59,6 +59,8 @@ const Certifications = () => {
               inset={20}
               loop={false}
               draggable
+              textColor="var(--text-secondary)"
+              activeColor="var(--text-primary)"
               onChange={(index) => setSelectedCertification(index)}
             />
           </div>
@@ -81,6 +83,8 @@ const Certifications = () => {
                         <img
                           src={getIssuerLogo(currentCertification.provider || currentCertification.issuer)}
                           alt=""
+                          loading="lazy"
+                          decoding="async"
                           className="cert-logo-watermark"
                           aria-hidden="true"
                         />

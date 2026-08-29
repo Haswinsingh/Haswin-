@@ -27,12 +27,12 @@ const Navbar = ({ darkMode, toggleTheme }) => {
   const closeMenu = () => setIsOpen(false);
 
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-white/80 dark:bg-slate-950/80 backdrop-blur-md shadow-sm border-b border-slate-200 dark:border-slate-800 py-3' : 'bg-transparent py-5'}`}>
+    <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-[var(--bg-card-glass)] backdrop-blur-md shadow-sm border-b border-[var(--border-color)] py-3' : 'bg-transparent py-5'}`}>
       <div className="container-custom flex justify-between items-center">
-        <a href="#home" className="text-xl font-bold tracking-tight text-slate-900 dark:text-white group">
-          <span className="text-primary-600 dark:text-primary-400">&lt;</span>
+        <a href="#home" className="text-xl font-bold tracking-tight text-[var(--text-primary)] group">
+          <span className="text-[var(--accent)]">&lt;</span>
           Haswin.
-          <span className="text-primary-600 dark:text-primary-400">/&gt;</span>
+          <span className="text-[var(--accent)]">/&gt;</span>
         </a>
 
         {/* Desktop Nav */}
@@ -50,7 +50,7 @@ const Navbar = ({ darkMode, toggleTheme }) => {
           <div className="flex items-center space-x-4 border-l border-slate-200 dark:border-slate-700 pl-4 relative z-[100]">
             <button
               onClick={toggleTheme}
-              className="p-2 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 relative z-[101] pointer-events-auto"
+              className="p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors rounded-full hover:bg-[var(--pill-bg)] relative z-[101] pointer-events-auto"
               aria-label="Toggle Theme"
             >
               {darkMode ? <Sun size={18} /> : <Moon size={18} />}
@@ -65,13 +65,13 @@ const Navbar = ({ darkMode, toggleTheme }) => {
         <div className="flex items-center space-x-4 md:hidden relative z-[100]">
           <button
             onClick={toggleTheme}
-            className="p-2 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors relative z-[101] pointer-events-auto"
+            className="p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors relative z-[101] pointer-events-auto"
           >
             {darkMode ? <Sun size={20} /> : <Moon size={20} />}
           </button>
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="text-slate-900 dark:text-white focus:outline-none relative z-[101] pointer-events-auto"
+            className="text-[var(--text-primary)] focus:outline-none relative z-[101] pointer-events-auto"
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -85,7 +85,7 @@ const Navbar = ({ darkMode, toggleTheme }) => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 overflow-hidden"
+            className="md:hidden bg-[var(--bg-card)] border-b border-[var(--border-color)] overflow-hidden"
           >
             <div className="flex flex-col px-6 py-4 space-y-4">
               {navLinks.map((link) => (
@@ -93,12 +93,12 @@ const Navbar = ({ darkMode, toggleTheme }) => {
                   key={link.label}
                   href={link.href}
                   onClick={closeMenu}
-                  className="text-base font-medium text-slate-600 hover:text-primary-600 dark:text-slate-300 dark:hover:text-primary-400 transition-colors"
+                  className="text-base font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
                 >
                   {link.label}
                 </a>
               ))}
-              <div className="pt-4 border-t border-slate-200 dark:border-slate-800">
+              <div className="pt-4 border-t border-[var(--border-color)]">
                 <a href="#" className="btn-primary w-full justify-center opacity-70 cursor-not-allowed" onClick={(e) => e.preventDefault()}>
                   Resume
                 </a>

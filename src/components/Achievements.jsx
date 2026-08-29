@@ -14,8 +14,8 @@ const Achievements = () => {
           transition={{ duration: 0.5 }}
           className="mb-12 text-center"
         >
-          <h2 className="heading-2">Achievements & <span className="text-primary-600 dark:text-primary-400">Highlights</span></h2>
-          <p className="text-slate-600 dark:text-slate-400 max-w-2xl mt-4 mx-auto">
+          <h2 className="heading-2">Achievements & <span className="text-[var(--accent)]">Highlights</span></h2>
+          <p className="text-[var(--text-secondary)] max-w-2xl mt-4 mx-auto">
             Recognition, certifications, and milestones that showcase my dedication to continuous learning and excellence.
           </p>
         </motion.div>

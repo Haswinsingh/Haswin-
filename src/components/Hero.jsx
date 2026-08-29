@@ -159,6 +159,7 @@ const Hero = () => {
               <img 
                 src="/profile.png" 
                 alt="Haswin"
+                fetchpriority="high"
                 className="hero-profile-image"
               />
             </div>
@@ -169,8 +170,8 @@ const Hero = () => {
                  <Trophy size={20} />
                </div>
                <div className="text-left">
-                 <p className="text-sm font-bold text-white leading-tight">Hackathons</p>
-                 <p className="text-xs text-slate-400 font-medium mt-0.5">Winner & Finalist</p>
+                 <p className="text-sm font-bold text-slate-900 dark:text-white leading-tight">Hackathons</p>
+                 <p className="text-xs text-slate-600 dark:text-slate-400 font-medium mt-0.5">Winner & Finalist</p>
                </div>
             </div>
 
@@ -180,8 +181,8 @@ const Hero = () => {
                  <Code2 size={20} />
                </div>
                <div className="text-left">
-                 <p className="text-sm font-bold text-white leading-tight">Mastermind</p>
-                 <p className="text-xs text-slate-400 font-medium mt-0.5">Code Club Magic</p>
+                 <p className="text-sm font-bold text-slate-900 dark:text-white leading-tight">Mastermind</p>
+                 <p className="text-xs text-slate-600 dark:text-slate-400 font-medium mt-0.5">Code Club Magic</p>
                </div>
             </div>
 
@@ -191,8 +192,8 @@ const Hero = () => {
                  <Code size={20} />
                </div>
                <div className="text-left">
-                 <p className="text-sm font-bold text-white leading-tight">Freelancer</p>
-                 <p className="text-xs text-slate-400 font-medium mt-0.5">Web Developer</p>
+                 <p className="text-sm font-bold text-slate-900 dark:text-white leading-tight">Freelancer</p>
+                 <p className="text-xs text-slate-600 dark:text-slate-400 font-medium mt-0.5">Web Developer</p>
                </div>
             </div>
           </div>

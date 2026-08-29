@@ -24,7 +24,7 @@ export const experiences = [
     organization: "IEEE Information Theory Society (ITSoc)",
     description: "Active member of the student wing, participating in community events and technical collaborations. (Hybrid - Chennai, Tamil Nadu, India)",
     tags: ["IEEE", "Information Theory"],
-    logo: "/Logo/ieee.png"
+    logo: "/Logo/ieeeits.png"
   },
   {
     id: 4,
@@ -33,7 +33,7 @@ export const experiences = [
     organization: "IEEE Computer Society",
     description: "Contributing to the IEEE Computer Society student wing.",
     tags: ["IEEE", "Computer Society"],
-    logo: "/Logo/ieee.png"
+    logo: "/Logo/ieeecs.png"
   },
   {
     id: 5,

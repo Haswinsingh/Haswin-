@@ -45,13 +45,13 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="relative w-full max-w-4xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl overflow-hidden my-auto z-10 max-h-full flex flex-col"
+            className="relative w-full max-w-4xl bg-[var(--bg-card)] rounded-3xl shadow-2xl overflow-hidden my-auto z-10 max-h-full flex flex-col"
           >
             {/* Close Button - Sticky Top */}
             <div className="absolute top-4 right-4 z-20">
               <button 
                 onClick={onClose}
-                className="p-2 bg-white/80 dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-700 backdrop-blur-md rounded-full shadow-sm text-slate-500 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors"
+                className="p-2 bg-[var(--bg-card-glass)] hover:bg-[var(--bg-card-hover)] backdrop-blur-md rounded-full shadow-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
               >
                 <X size={24} />
               </button>
@@ -63,6 +63,8 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                 <img 
                   src={project.image} 
                   alt={project.title} 
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
@@ -83,34 +85,34 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                   {/* Main Info */}
                   <div className="lg:col-span-2 space-y-8">
                     <div>
-                      <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3">Overview</h3>
-                      <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+                      <h3 className="text-xl font-bold text-[var(--text-primary)] mb-3">Overview</h3>
+                      <p className="text-[var(--text-secondary)] leading-relaxed">
                         {project.fullDescription}
                       </p>
                     </div>
 
                     <div className="grid sm:grid-cols-2 gap-6">
-                      <div className="bg-slate-50 dark:bg-slate-800/50 p-5 rounded-2xl">
-                        <h4 className="font-bold text-slate-900 dark:text-white mb-2">Problem</h4>
-                        <p className="text-sm text-slate-600 dark:text-slate-400">
+                      <div className="bg-[var(--pill-bg)] p-5 rounded-2xl">
+                        <h4 className="font-bold text-[var(--text-primary)] mb-2">Problem</h4>
+                        <p className="text-sm text-[var(--text-secondary)]">
                           {project.problem}
                         </p>
                       </div>
-                      <div className="bg-primary-50 dark:bg-primary-900/20 p-5 rounded-2xl">
-                        <h4 className="font-bold text-slate-900 dark:text-white mb-2">Solution</h4>
-                        <p className="text-sm text-slate-600 dark:text-slate-400">
+                      <div className="bg-[var(--pill-bg)] p-5 rounded-2xl">
+                        <h4 className="font-bold text-[var(--text-primary)] mb-2">Solution</h4>
+                        <p className="text-sm text-[var(--text-secondary)]">
                           {project.solution}
                         </p>
                       </div>
                     </div>
 
                     <div>
-                      <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4">Key Features</h3>
+                      <h3 className="text-xl font-bold text-[var(--text-primary)] mb-4">Key Features</h3>
                       <ul className="grid sm:grid-cols-2 gap-3">
                         {project.features.map(feature => (
                           <li key={feature} className="flex items-start">
-                            <CheckCircle2 size={18} className="text-primary-500 mr-2 flex-shrink-0 mt-0.5" />
-                            <span className="text-slate-600 dark:text-slate-300 text-sm">{feature}</span>
+                            <CheckCircle2 size={18} className="text-[var(--accent)] mr-2 flex-shrink-0 mt-0.5" />
+                            <span className="text-[var(--text-secondary)] text-sm">{feature}</span>
                           </li>
                         ))}
                       </ul>
@@ -118,23 +120,23 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
 
                     <div className="space-y-4">
                       <div>
-                        <h4 className="font-bold text-slate-900 dark:text-white mb-1">Challenges Overcome</h4>
-                        <p className="text-sm text-slate-600 dark:text-slate-400">{project.challenges}</p>
+                        <h4 className="font-bold text-[var(--text-primary)] mb-1">Challenges Overcome</h4>
+                        <p className="text-sm text-[var(--text-secondary)]">{project.challenges}</p>
                       </div>
                       <div>
-                        <h4 className="font-bold text-slate-900 dark:text-white mb-1">Key Learnings</h4>
-                        <p className="text-sm text-slate-600 dark:text-slate-400">{project.learnings}</p>
+                        <h4 className="font-bold text-[var(--text-primary)] mb-1">Key Learnings</h4>
+                        <p className="text-sm text-[var(--text-secondary)]">{project.learnings}</p>
                       </div>
                     </div>
                   </div>
 
                   {/* Sidebar Info */}
                   <div className="space-y-8">
-                    <div className="bg-slate-50 dark:bg-slate-800/50 p-6 rounded-2xl">
-                      <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4">Technologies Used</h3>
+                    <div className="bg-[var(--pill-bg)] p-6 rounded-2xl">
+                      <h3 className="text-lg font-bold text-[var(--text-primary)] mb-4">Technologies Used</h3>
                       <div className="flex flex-wrap gap-2">
                         {project.technologies.map(tech => (
-                          <span key={tech} className="px-3 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-sm font-medium rounded-lg shadow-sm">
+                          <span key={tech} className="px-3 py-1.5 bg-[var(--bg-card)] border border-[var(--border-color)] text-[var(--text-secondary)] text-sm font-medium rounded-lg shadow-sm">
                             {tech}
                           </span>
                         ))}

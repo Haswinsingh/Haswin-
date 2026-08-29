@@ -447,29 +447,52 @@ const Hyperspeed = ({ effectOptions = DEFAULT_EFFECT_OPTIONS }) => {
 
       initPasses() {
         this.renderPass = new RenderPass(this.scene, this.camera);
-        this.bloomPass = new EffectPass(
-          this.camera,
-          new BloomEffect({
-            luminanceThreshold: 0.05,
-            luminanceSmoothing: 0,
-            resolutionScale: 1
-          })
-        );
+        
+        try {
+          this.bloomPass = new EffectPass(
+            this.camera,
+            new BloomEffect({
+              luminanceThreshold: 0.05,
+              luminanceSmoothing: 0,
+              resolutionScale: this.options.isMobile ? 0.5 : 1
+            })
+          );
+        } catch (e) {
+          console.warn('BloomEffect failed to initialize', e);
+          this.bloomPass = null;
+        }
 
-        const smaaPass = new EffectPass(
-          this.camera,
-          new SMAAEffect({
-            preset: SMAAPreset.MEDIUM,
-            searchImage: SMAAEffect.searchImageDataURL,
-            areaImage: SMAAEffect.areaImageDataURL
-          })
-        );
-        this.renderPass.renderToScreen = false;
-        this.bloomPass.renderToScreen = false;
-        smaaPass.renderToScreen = true;
-        this.composer.addPass(this.renderPass);
-        this.composer.addPass(this.bloomPass);
-        this.composer.addPass(smaaPass);
+        let smaaPass = null;
+        if (!this.options.isMobile) {
+          try {
+            const smaaOptions = { preset: SMAAPreset.MEDIUM };
+            if (SMAAEffect.searchImageDataURL) {
+              smaaOptions.searchImage = SMAAEffect.searchImageDataURL;
+            }
+            if (SMAAEffect.areaImageDataURL) {
+              smaaOptions.areaImage = SMAAEffect.areaImageDataURL;
+            }
+            const smaaEffect = new SMAAEffect(smaaOptions);
+            smaaPass = new EffectPass(this.camera, smaaEffect);
+          } catch (e) {
+            console.warn('SMAAEffect failed to initialize, skipping.', e);
+          }
+        }
+
+        if (this.renderPass) {
+          this.renderPass.renderToScreen = !this.bloomPass && !smaaPass;
+          this.composer.addPass(this.renderPass);
+        }
+
+        if (this.bloomPass) {
+          this.bloomPass.renderToScreen = !smaaPass;
+          this.composer.addPass(this.bloomPass);
+        }
+
+        if (smaaPass) {
+          smaaPass.renderToScreen = true;
+          this.composer.addPass(smaaPass);
+        }
       }
 
       loadAssets() {
@@ -480,8 +503,12 @@ const Hyperspeed = ({ effectOptions = DEFAULT_EFFECT_OPTIONS }) => {
           const searchImage = new Image();
           const areaImage = new Image();
           assets.smaa = {};
+          
           searchImage.addEventListener('load', function () {
             assets.smaa.search = this;
+            manager.itemEnd('smaa-search');
+          });
+          searchImage.addEventListener('error', function () {
             manager.itemEnd('smaa-search');
           });
 
@@ -489,11 +516,24 @@ const Hyperspeed = ({ effectOptions = DEFAULT_EFFECT_OPTIONS }) => {
             assets.smaa.area = this;
             manager.itemEnd('smaa-area');
           });
+          areaImage.addEventListener('error', function () {
+            manager.itemEnd('smaa-area');
+          });
+          
           manager.itemStart('smaa-search');
           manager.itemStart('smaa-area');
 
-          searchImage.src = SMAAEffect.searchImageDataURL;
-          areaImage.src = SMAAEffect.areaImageDataURL;
+          if (SMAAEffect.searchImageDataURL) {
+            searchImage.src = SMAAEffect.searchImageDataURL;
+          } else {
+            manager.itemEnd('smaa-search');
+          }
+          
+          if (SMAAEffect.areaImageDataURL) {
+            areaImage.src = SMAAEffect.areaImageDataURL;
+          } else {
+            manager.itemEnd('smaa-area');
+          }
         });
       }
 
@@ -1170,17 +1210,29 @@ const Hyperspeed = ({ effectOptions = DEFAULT_EFFECT_OPTIONS }) => {
     const container = hyperspeed.current;
     if (!container) return;
 
+    const isMobile = window.innerWidth <= 768;
+    const isTablet = window.innerWidth <= 1024 && !isMobile;
+    const complexityMultiplier = isMobile ? 0.35 : (isTablet ? 0.7 : 1);
+
+    const baseOptions = { ...DEFAULT_EFFECT_OPTIONS, ...effectOptions };
+    
     const options = {
-      ...DEFAULT_EFFECT_OPTIONS,
-      ...effectOptions,
-      colors: { ...DEFAULT_EFFECT_OPTIONS.colors, ...effectOptions.colors }
+      ...baseOptions,
+      colors: { ...DEFAULT_EFFECT_OPTIONS.colors, ...effectOptions.colors },
+      lightPairsPerRoadWay: Math.max(10, Math.floor(baseOptions.lightPairsPerRoadWay * complexityMultiplier)),
+      totalSideLightSticks: Math.max(5, Math.floor(baseOptions.totalSideLightSticks * complexityMultiplier)),
+      isMobile,
+      isTablet
     };
     options.distortion = distortions[options.distortion];
 
     const myApp = new App(container, options);
     appRef.current = myApp;
-    myApp.loadAssets().then(myApp.init);
-
+    myApp.loadAssets().then(() => {
+      if (!myApp.disposed) {
+        myApp.init();
+      }
+    });
     return () => {
       if (appRef.current) {
         appRef.current.dispose();

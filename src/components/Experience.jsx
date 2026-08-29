@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { experiences } from '../data/experience';
 import CircleGallery from './CircleGallery';
@@ -19,6 +19,7 @@ const Experience = () => {
             alt=""
             aria-hidden="true"
             loading="lazy"
+            decoding="async"
           />
         )}
         <div className="gallery-visual-card">
@@ -42,17 +43,15 @@ const Experience = () => {
           transition={{ duration: 0.5 }}
           className="mb-6 text-center"
         >
-          <h2 className="heading-2">Journey & <span className="text-primary-600 dark:text-primary-400">Experience</span></h2>
-          <p className="text-slate-600 dark:text-slate-400 mt-2 font-medium tracking-wide">
+          <h2 className="heading-2">Journey & <span className="text-[var(--accent)]">Experience</span></h2>
+          <p className="text-[var(--text-secondary)] mt-2 font-medium tracking-wide">
             From learning → building → leading → contributing
           </p>
         </motion.div>
 
         {/* 3D Circular Gallery Area */}
         <div className="relative h-[400px] md:h-[500px] w-full flex flex-col items-center justify-center mb-8">
-          <div className="absolute top-0 text-xs font-semibold text-primary-500/80 tracking-widest uppercase z-20">
-            Drag to explore
-          </div>
+
           <CircleGallery
             images={images}
             radiusPercent={35}
@@ -77,17 +76,17 @@ const Experience = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: -10 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-0 p-6 md:p-8 glass-card rounded-2xl border border-primary-500/20 shadow-lg text-center flex flex-col justify-center items-center backdrop-blur-xl bg-slate-900/60"
+              className="absolute inset-0 p-6 md:p-8 glass-card rounded-2xl border border-[var(--border-glass)] shadow-lg text-center flex flex-col justify-center items-center backdrop-blur-xl bg-[var(--bg-card-glass)]"
             >
-              <h3 className="text-xl md:text-2xl font-bold text-white mb-1">
+              <h3 className="text-xl md:text-2xl font-bold text-[var(--text-primary)] mb-1">
                 {experiences[activeExperience]?.organization}
               </h3>
               <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4 mb-4">
-                <span className="text-primary-400 font-semibold">{experiences[activeExperience]?.role}</span>
-                <span className="hidden md:inline text-slate-500">•</span>
-                <span className="text-slate-400 text-sm font-medium bg-slate-800/50 px-3 py-1 rounded-full">{experiences[activeExperience]?.year}</span>
+                <span className="text-[var(--accent)] font-semibold">{experiences[activeExperience]?.role}</span>
+                <span className="hidden md:inline text-[var(--text-muted)]">•</span>
+                <span className="text-[var(--text-secondary)] text-sm font-medium bg-[var(--pill-bg)] px-3 py-1 rounded-full">{experiences[activeExperience]?.year}</span>
               </div>
-              <p className="text-sm md:text-base text-slate-300 max-w-2xl">
+              <p className="text-sm md:text-base text-[var(--text-secondary)] max-w-2xl">
                 {experiences[activeExperience]?.description}
               </p>
             </motion.div>
