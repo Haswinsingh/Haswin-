@@ -358,10 +358,15 @@ const Hyperspeed = ({ effectOptions = DEFAULT_EFFECT_OPTIONS }) => {
 
         this.renderer = new THREE.WebGLRenderer({
           antialias: false,
-          alpha: true
+          alpha: true,
+          powerPreference: "high-performance"
         });
         this.renderer.setSize(initW, initH, false);
-        this.renderer.setPixelRatio(window.devicePixelRatio);
+        
+        // Cap max DPR on mobile to reduce GPU load
+        const maxDpr = this.options.isMobile ? 1.25 : (this.options.isTablet ? 1.5 : 2);
+        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, maxDpr));
+        
         this.composer = new EffectComposer(this.renderer);
         container.append(this.renderer.domElement);
 
@@ -424,25 +429,34 @@ const Hyperspeed = ({ effectOptions = DEFAULT_EFFECT_OPTIONS }) => {
         this.onWindowResize = this.onWindowResize.bind(this);
         window.addEventListener('resize', this.onWindowResize);
 
+        this.handleVisibilityChange = () => {
+          this.isTabVisible = document.visibilityState === 'visible';
+        };
+        this.isTabVisible = document.visibilityState === 'visible';
+        document.addEventListener('visibilitychange', this.handleVisibilityChange);
+
         if (container.offsetWidth > 0 && container.offsetHeight > 0) {
           this.hasValidSize = true;
         }
       }
 
       onWindowResize() {
-        const width = this.container.offsetWidth;
-        const height = this.container.offsetHeight;
+        if (this.resizeTimeout) clearTimeout(this.resizeTimeout);
+        this.resizeTimeout = setTimeout(() => {
+          const width = this.container.offsetWidth;
+          const height = this.container.offsetHeight;
 
-        if (width <= 0 || height <= 0) {
-          this.hasValidSize = false;
-          return;
-        }
+          if (width <= 0 || height <= 0) {
+            this.hasValidSize = false;
+            return;
+          }
 
-        this.renderer.setSize(width, height);
-        this.camera.aspect = width / height;
-        this.camera.updateProjectionMatrix();
-        this.composer.setSize(width, height);
-        this.hasValidSize = true;
+          this.renderer.setSize(width, height);
+          this.camera.aspect = width / height;
+          this.camera.updateProjectionMatrix();
+          this.composer.setSize(width, height);
+          this.hasValidSize = true;
+        }, 150);
       }
 
       initPasses() {
@@ -666,6 +680,14 @@ const Hyperspeed = ({ effectOptions = DEFAULT_EFFECT_OPTIONS }) => {
           this.observer = null;
         }
 
+        if (this.animationFrameId) {
+          cancelAnimationFrame(this.animationFrameId);
+        }
+        if (this.resizeTimeout) {
+          clearTimeout(this.resizeTimeout);
+        }
+
+        document.removeEventListener('visibilitychange', this.handleVisibilityChange);
         window.removeEventListener('resize', this.onWindowResize);
         if (this.container) {
           this.container.removeEventListener('mousedown', this.onMouseDown);
@@ -716,13 +738,13 @@ const Hyperspeed = ({ effectOptions = DEFAULT_EFFECT_OPTIONS }) => {
 
         if (this.hasValidSize) {
           const delta = this.clock.getDelta();
-          if (this.isVisible) {
+          if (this.isVisible && this.isTabVisible) {
             this.render(delta);
             this.update(delta);
           }
         }
 
-        requestAnimationFrame(this.tick);
+        this.animationFrameId = requestAnimationFrame(this.tick);
       }
     }
 
@@ -1210,17 +1232,18 @@ const Hyperspeed = ({ effectOptions = DEFAULT_EFFECT_OPTIONS }) => {
     const container = hyperspeed.current;
     if (!container) return;
 
-    const isMobile = window.innerWidth <= 768;
+    const isMobile = window.matchMedia('(max-width: 768px)').matches || ('ontouchstart' in window && window.innerWidth <= 1024);
     const isTablet = window.innerWidth <= 1024 && !isMobile;
-    const complexityMultiplier = isMobile ? 0.35 : (isTablet ? 0.7 : 1);
+    const complexityMultiplier = isMobile ? 0.3 : (isTablet ? 0.6 : 1);
 
     const baseOptions = { ...DEFAULT_EFFECT_OPTIONS, ...effectOptions };
     
     const options = {
       ...baseOptions,
       colors: { ...DEFAULT_EFFECT_OPTIONS.colors, ...effectOptions.colors },
-      lightPairsPerRoadWay: Math.max(10, Math.floor(baseOptions.lightPairsPerRoadWay * complexityMultiplier)),
-      totalSideLightSticks: Math.max(5, Math.floor(baseOptions.totalSideLightSticks * complexityMultiplier)),
+      lightPairsPerRoadWay: Math.max(isMobile ? 5 : 10, Math.floor(baseOptions.lightPairsPerRoadWay * complexityMultiplier)),
+      totalSideLightSticks: Math.max(isMobile ? 2 : 5, Math.floor(baseOptions.totalSideLightSticks * complexityMultiplier)),
+      lanesPerRoad: isMobile ? Math.min(2, baseOptions.lanesPerRoad) : baseOptions.lanesPerRoad,
       isMobile,
       isTablet
     };

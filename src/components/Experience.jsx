@@ -11,7 +11,7 @@ const Experience = () => {
   const images = experiences.map((exp, index) => {
     // Generate a clean text/icon treatment since we don't have image files for all of these
     return (
-      <div className="gallery-card-wrapper" key={exp.id || index}>
+      <div className={`gallery-card-wrapper ${index === activeExperience ? 'is-active' : 'is-inactive'}`} key={exp.id || index}>
         {exp.logo && (
           <img
             className="experience-logo-background"
