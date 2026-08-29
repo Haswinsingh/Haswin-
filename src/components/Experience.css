@@ -65,6 +65,9 @@
     mask-image: none;
     -webkit-mask-image: none;
   }
+  .gallery-visual-content {
+    backdrop-filter: blur(4px);
+  }
 }
 
 .gallery-card-wrapper {

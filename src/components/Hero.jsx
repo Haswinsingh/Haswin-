@@ -7,6 +7,7 @@ import './Hero.css';
 
 const Hero = () => {
   const [isDark, setIsDark] = useState(true);
+  const [isMobile, setIsMobile] = useState(false);
   
   useEffect(() => {
     const observer = new MutationObserver(() => {
@@ -14,23 +15,32 @@ const Hero = () => {
     });
     setIsDark(document.documentElement.classList.contains('dark'));
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-    return () => observer.disconnect();
+    
+    const mql = window.matchMedia('(max-width: 768px)');
+    setIsMobile(mql.matches);
+    const handleResize = (e) => setIsMobile(e.matches);
+    mql.addEventListener('change', handleResize);
+    
+    return () => {
+      observer.disconnect();
+      mql.removeEventListener('change', handleResize);
+    };
   }, []);
 
   const hyperspeedOptions = useMemo(() => ({
     onSpeedUp: () => {},
     onSlowDown: () => {},
     distortion: 'turbulentDistortion',
-    length: 500,
+    length: isMobile ? 300 : 500,
     roadWidth: 10,
     islandWidth: 2,
-    lanesPerRoad: 3,
+    lanesPerRoad: isMobile ? 2 : 3,
     fov: 90,
     fovSpeedUp: 150,
     speedUp: 2,
     carLightsFade: 0.4,
-    totalSideLightSticks: 40,
-    lightPairsPerRoadWay: 60,
+    totalSideLightSticks: isMobile ? 15 : 40,
+    lightPairsPerRoadWay: isMobile ? 15 : 60,
     shoulderLinesWidthPercentage: 0.05,
     brokenLinesWidthPercentage: 0.1,
     brokenLinesLengthPercentage: 0.5,
@@ -53,7 +63,7 @@ const Hero = () => {
       rightCars: [0x00f5ff, 0x00d9ff, 0x00b8ff, 0x168cff],
       sticks: 0x00eaff
     }
-  }), []);
+  }), [isMobile]);
 
   return (
     <section id="home" className="hero-section min-h-screen relative overflow-hidden flex items-center pt-20 pb-10" style={{ isolation: 'isolate' }}>

@@ -16,12 +16,15 @@ const ScrambledText = ({
   scrambleChars = ".:" 
 }) => {
   const textRef = useRef(null);
+  const animRef = useRef(null);
+  const ctxRef = useRef(null);
 
   useEffect(() => {
     if (!textRef.current) return;
     
-    const ctx = gsap.context(() => {
-      gsap.to(textRef.current, {
+    ctxRef.current = gsap.context(() => {
+      // Create animation but pause it initially
+      animRef.current = gsap.to(textRef.current, {
         duration: duration,
         scrambleText: {
           text: children,
@@ -29,16 +32,27 @@ const ScrambledText = ({
           speed: speed,
           revealDelay: 0.1
         },
-        ease: "power2.out"
+        ease: "power2.out",
+        paused: true
       });
     }, textRef);
     
-    return () => ctx.revert();
+    return () => ctxRef.current.revert();
   }, [children, duration, speed, scrambleChars]);
 
+  const handleInteract = () => {
+    if (animRef.current) {
+      animRef.current.restart();
+    }
+  };
+
   return (
-    <span ref={textRef} className={`scrambled-text-wrapper ${className}`}>
-      {/* We keep children initially so it has a width/height, but ScrambleTextPlugin will immediately overwrite it */}
+    <span 
+      ref={textRef} 
+      className={`scrambled-text-wrapper ${className}`}
+      onMouseEnter={handleInteract}
+      onTouchStart={handleInteract}
+    >
       {children}
     </span>
   );

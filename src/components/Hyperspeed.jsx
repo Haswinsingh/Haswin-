@@ -405,6 +405,12 @@ const Hyperspeed = ({ effectOptions = DEFAULT_EFFECT_OPTIONS }) => {
         this.speedUp = 0;
         this.timeOffset = 0;
 
+        this.isVisible = true;
+        this.observer = new IntersectionObserver(([entry]) => {
+          this.isVisible = entry.isIntersecting;
+        });
+        this.observer.observe(this.container);
+
         this.tick = this.tick.bind(this);
         this.init = this.init.bind(this);
         this.setSize = this.setSize.bind(this);
@@ -615,6 +621,10 @@ const Hyperspeed = ({ effectOptions = DEFAULT_EFFECT_OPTIONS }) => {
         if (this.composer) {
           this.composer.dispose();
         }
+        if (this.observer) {
+          this.observer.disconnect();
+          this.observer = null;
+        }
 
         window.removeEventListener('resize', this.onWindowResize);
         if (this.container) {
@@ -666,8 +676,10 @@ const Hyperspeed = ({ effectOptions = DEFAULT_EFFECT_OPTIONS }) => {
 
         if (this.hasValidSize) {
           const delta = this.clock.getDelta();
-          this.render(delta);
-          this.update(delta);
+          if (this.isVisible) {
+            this.render(delta);
+            this.update(delta);
+          }
         }
 
         requestAnimationFrame(this.tick);

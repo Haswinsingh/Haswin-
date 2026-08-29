@@ -31,6 +31,8 @@ const CertificationCarousel = ({
   const [isHovered, setIsHovered] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const containerRef = useRef(null);
 
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < 640);
@@ -39,17 +41,25 @@ const CertificationCarousel = ({
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsVisible(entry.isIntersecting);
+    });
+    if (containerRef.current) observer.observe(containerRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   const totalItems = items.length;
 
   useEffect(() => {
-    if (!autoplay || isHovered || isDragging) return;
+    if (!autoplay || isHovered || isDragging || !isVisible) return;
 
     const timer = setInterval(() => {
       setCurrentIndex(prev => loop ? (prev + 1) % totalItems : Math.min(prev + 1, totalItems - 1));
     }, autoplayDelay);
 
     return () => clearInterval(timer);
-  }, [autoplay, autoplayDelay, isHovered, isDragging, loop, totalItems]);
+  }, [autoplay, autoplayDelay, isHovered, isDragging, loop, totalItems, isVisible]);
 
   const handleNext = () => {
     setCurrentIndex(prev => loop ? (prev + 1) % totalItems : Math.min(prev + 1, totalItems - 1));
@@ -91,25 +101,28 @@ const CertificationCarousel = ({
 
     const currentVisible = isMobile ? 2 : visibleCards;
 
+    const actualDepth = isMobile ? depth * 0.6 : depth;
+    const actualBlur = isMobile ? blur * 0.5 : blur;
+    
     if (absDiff > currentVisible) {
       return {
         x: Math.sign(diff) * spread * currentVisible,
-        z: -depth * currentVisible,
+        z: -actualDepth * currentVisible,
         rotateY: 0,
         scale: 0.8,
         opacity: 0,
-        filter: `blur(${blur}px) brightness(0.1)`,
+        filter: `blur(${actualBlur}px) brightness(0.1)`,
         zIndex: 0
       };
     }
 
     const brightness = isActive ? 1 : Math.max(0.25, 1 - (absDiff * (0.75 / currentVisible)));
-    const currentBlur = isActive ? 0 : blur * (absDiff / currentVisible);
+    const currentBlur = isActive ? 0 : actualBlur * (absDiff / currentVisible);
 
     return {
       x: diff * spread,
-      z: -absDiff * depth,
-      rotateY: -Math.sign(diff) * tilt,
+      z: -absDiff * actualDepth,
+      rotateY: -Math.sign(diff) * (isMobile ? tilt * 0.7 : tilt),
       scale: 1 - (absDiff * 0.05),
       opacity: isActive ? 1 : Math.max(0, 1 - (absDiff * 0.15)),
       filter: `blur(${currentBlur}px) brightness(${brightness})`,
@@ -119,6 +132,7 @@ const CertificationCarousel = ({
 
   return (
     <div
+      ref={containerRef}
       className="cert-carousel-container"
       style={{ perspective: `${perspective}px` }}
       onMouseEnter={() => setIsHovered(true)}
@@ -160,6 +174,8 @@ const CertificationCarousel = ({
                     <img
                       src={getIssuerLogo(item.provider || item.issuer)}
                       alt=""
+                      loading="lazy"
+                      decoding="async"
                       className="cert-logo-watermark"
                       aria-hidden="true"
                     />

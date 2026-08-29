@@ -236,10 +236,17 @@ const CursorGrid = ({
       return [e.clientX - rect.left, e.clientY - rect.top];
     };
 
+    let lastMove = 0;
     const onPointerMove = e => {
       if (!mounted) return;
+      
+      const now = performance.now();
+      const isTouch = e.pointerType === 'touch';
+      if (isTouch && now - lastMove < 50) return; // Throttle touch moves to 20fps
+      lastMove = now;
+
       const [x, y] = toLocal(e);
-      energize(x, y);
+      energize(x, y, isTouch ? 0.7 : 1); // Less boost on touch
       wake();
     };
 
@@ -261,8 +268,8 @@ const CursorGrid = ({
 
     // Attach to window instead of container so it continues working 
     // globally even if the container is pointer-events: none!
-    window.addEventListener('pointermove', onPointerMove);
-    window.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerdown', onPointerDown, { passive: true });
 
     return () => {
       mounted = false;

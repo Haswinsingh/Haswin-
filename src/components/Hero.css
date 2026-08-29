@@ -115,6 +115,7 @@
 @media (max-width: 767px) {
   .hero-floating-card {
     --card-scale: 0.8;
+    backdrop-filter: blur(4px);
   }
   .hero-card-hackathon { 
     top: -10%; 

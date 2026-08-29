@@ -189,6 +189,7 @@
   .achievement-premium-card {
     padding: 20px;
     border-radius: 20px;
+    backdrop-filter: blur(4px);
   }
 
   .achievement-image-wrapper {

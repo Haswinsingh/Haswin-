@@ -135,7 +135,7 @@ const CircleGallery = ({
     <div
       ref={containerRef}
       className={`relative flex items-center justify-center w-full h-full ${className}`}
-      style={{ perspective: '1200px', touchAction: 'none' }}
+      style={{ perspective: '1200px', touchAction: 'pan-y' }}
     >
       <motion.div
         className="relative w-full h-full flex items-center justify-center cursor-grab active:cursor-grabbing"

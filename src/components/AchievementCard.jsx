@@ -44,6 +44,8 @@ const AchievementCard = ({ data }) => {
                   key={currentImageIndex}
                   src={images[currentImageIndex]}
                   alt={`${data.title} - Image ${currentImageIndex + 1}`}
+                  loading="lazy"
+                  decoding="async"
                   className="achievement-slide"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
