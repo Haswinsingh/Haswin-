@@ -55,19 +55,19 @@ const Technologies = () => {
   }, []);
 
   return (
-    <section className="py-10 border-y border-slate-100 dark:border-slate-800/50 bg-slate-50/50 dark:bg-slate-900/20 overflow-hidden relative z-10">
+    <section className="py-10 border-y border-[var(--border-color)] bg-[var(--bg-secondary)]/55 backdrop-blur-sm overflow-hidden relative z-10">
       <div className="container-custom">
-        <p className="text-center text-sm font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-8">
+        <p className="text-center font-label text-xs font-medium text-[var(--accent-cyan)] uppercase tracking-[0.22em] mb-7">
           TECHNOLOGIES I WORK WITH
         </p>
-        
-        <div className="w-full">
+
+        <div className="w-full text-[var(--text-secondary)]">
           <LogoLoop
             logos={techLogos}
             speed={isMobile ? 55 : 70}
             direction="left"
-            logoHeight={isMobile ? 24 : 32}
-            gap={isMobile ? 28 : 40}
+            logoHeight={isMobile ? 24 : 30}
+            gap={isMobile ? 28 : 42}
             hoverSpeed={0}
             scaleOnHover={true}
             fadeOut={true}

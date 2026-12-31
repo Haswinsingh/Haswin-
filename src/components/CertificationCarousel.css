@@ -10,9 +10,9 @@
   inset: 0;
   z-index: 0;
   background-image:
-    linear-gradient(to right, rgba(37, 99, 235, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
+    linear-gradient(to right, rgba(0, 240, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 46, 126, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
   mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 70%);
   -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 70%);
   pointer-events: none;
@@ -112,8 +112,8 @@
 }
 
 .cert-card-wrapper.active .cert-custom-card {
-  border-color: rgba(37, 99, 235, 0.3);
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 40px rgba(37, 99, 235, 0.1);
+  border-color: rgba(0, 240, 255, 0.45);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65), 0 0 38px rgba(255, 46, 126, 0.16);
 }
 
 .cert-header {
@@ -170,12 +170,14 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 38px;
+  height: 40px;
   background-color: var(--accent);
-  color: #ffffff;
+  color: #1A0700;
   border-radius: 10px;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   text-decoration: none;
   transition: all 0.2s ease;
 }

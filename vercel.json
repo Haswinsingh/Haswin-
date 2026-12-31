@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/linkedin-posts.js": {
+      "includeFiles": "data/linkedin-posts.json"
+    }
+  }
+}

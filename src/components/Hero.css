@@ -1,136 +1,99 @@
-.hero-profile-composition {
-  position: relative;
-  width: 220px;
-  height: 220px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 10;
-  margin: 0 auto;
+.hero-gta-section {
+  background-color: #11061D;
 }
 
-@media (min-width: 768px) {
-  .hero-profile-composition {
-    width: 280px;
-    height: 280px;
-  }
+.hero-parallax-layer {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
-@media (min-width: 1280px) {
-  .hero-profile-composition {
-    width: 340px;
-    height: 340px;
-  }
+.hero-gta-cutout {
+  filter: drop-shadow(0 0 32px rgba(255, 110, 52, 0.28))
+    drop-shadow(0 22px 44px rgba(10, 2, 18, 0.8));
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, rgba(0, 0, 0, 0.85) 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 78%, rgba(0, 0, 0, 0.85) 90%, transparent 100%);
 }
 
-.hero-profile-ring {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  padding: 10px;
-  background: var(--border-glass);
-  box-shadow: 0 0 30px rgba(59, 130, 246, 0.15), 0 0 80px rgba(59, 130, 246, 0.08);
-  border: 1px solid var(--border-glass);
-  z-index: 10;
-}
-
-.hero-profile-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-}
-
-.hero-orbit {
+.hero-gta-sun-halo {
   position: absolute;
-  width: 135%;
-  height: 135%;
-  border-radius: 50%;
-  border: 1.5px dashed rgba(59, 130, 246, 0.35);
-  animation: orbitRotate 40s linear infinite;
-  z-index: 5;
+  left: 50%;
+  top: 6%;
+  transform: translateX(-50%);
+  width: 52%;
+  height: 58%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 214, 77, 0.56) 0%,
+    rgba(255, 123, 41, 0.42) 38%,
+    rgba(255, 46, 126, 0.25) 68%,
+    transparent 88%
+  );
+  filter: blur(48px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Subtle GTA 6 × Coding Arena Perspective Horizon Grid */
+.hero-arena-grid-wrap {
+  position: absolute;
+  inset-x: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36%;
+  overflow: hidden;
+  perspective: 360px;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.7) 42%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.7) 42%, transparent 100%);
+}
+
+.hero-arena-grid {
+  position: absolute;
+  inset: -40% -25% 0;
+  transform: rotateX(68deg);
+  transform-origin: 50% 100%;
+  background-image:
+    linear-gradient(to right, rgba(255, 138, 43, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 46, 126, 0.28) 1px, transparent 1px);
+  background-size: 64px 48px;
+  animation: arenaGridScroll 14s linear infinite;
+  opacity: 0.55;
+}
+
+@keyframes arenaGridScroll {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 48px;
+  }
+}
+
+/* HUD Reticle Corner Marks */
+.hero-hud-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: rgba(255, 224, 102, 0.45);
   pointer-events: none;
 }
 
-.hero-orbit-dot {
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  background: #60a5fa;
-  border-radius: 50%;
-  box-shadow: 0 0 10px rgba(96, 165, 250, 0.8), 0 0 20px rgba(96, 165, 250, 0.4);
-}
-
-.hero-orbit-dot-1 {
-  top: 0;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-
-.hero-orbit-dot-2 {
-  bottom: 15%;
-  right: 5%;
-}
-
-@keyframes orbitRotate {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-.hero-floating-card {
-  position: absolute;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 20px 12px 12px;
-  border-radius: 16px;
-  background: var(--bg-card-glass);
-  border: 1px solid var(--border-glass);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
-  white-space: nowrap;
-  --card-scale: 1;
-}
-
-.hero-card-hackathon {
-  top: -5%;
-  left: -20%;
-  animation: floatingCard 4s ease-in-out infinite;
-}
-
-.hero-card-founder {
-  top: 35%;
-  right: -20%;
-  animation: floatingCard 5s ease-in-out infinite 1s;
-}
-
-.hero-card-freelancer {
-  bottom: 0%;
-  left: -15%;
-  animation: floatingCard 4.5s ease-in-out infinite 0.5s;
-}
-
-@media (max-width: 767px) {
-  .hero-floating-card {
-    --card-scale: 0.8;
-    backdrop-filter: none;
+@media (max-width: 1023px) {
+  .hero-gta-sun-halo {
+    width: 68%;
+    height: 62%;
+    filter: blur(36px);
   }
-  .hero-card-hackathon { 
-    top: -10%; 
-    left: -15%; 
-  }
-  .hero-card-founder { 
-    right: -15%; 
-  }
-  .hero-card-freelancer { 
-    bottom: -10%; 
-    left: -10%; 
+
+  .hero-arena-grid-wrap {
+    height: 28%;
   }
 }
 
-@keyframes floatingCard {
-  0%, 100% { transform: translateY(0) scale(var(--card-scale)); }
-  50% { transform: translateY(-8px) scale(var(--card-scale)); }
+@media (prefers-reduced-motion: reduce) {
+  .hero-arena-grid {
+    animation: none !important;
+  }
 }

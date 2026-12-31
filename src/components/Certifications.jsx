@@ -25,9 +25,10 @@ const Certifications = () => {
 
   return (
     <section id="certifications" className="certifications-section">
+      <div className="absolute inset-x-0 top-0 vice-divider" aria-hidden="true" />
       {/* Subtle Background Grid */}
-      <div className="cert-bg-grid opacity-50"></div>
-      
+      <div className="cert-bg-grid opacity-60"></div>
+
       <div className="container-custom relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -36,9 +37,12 @@ const Certifications = () => {
           transition={{ duration: 0.5 }}
           className="mb-8 md:mb-12 text-center"
         >
-          <h2 className="heading-2">Certifications & <span className="text-[var(--accent)]">Credentials</span></h2>
-          <p className="text-[var(--text-secondary)] max-w-2xl mt-4 mx-auto">
-            A collection of my technical certifications, demonstrating my commitment to continuous learning and upskilling in modern technologies.
+          <span className="section-eyebrow block mb-2">CREDENTIALS // 06</span>
+          <h2 className="heading-2">
+            Certifications &amp; <span className="gta-gradient-text">Credentials</span>
+          </h2>
+          <p className="text-[var(--text-secondary)] max-w-2xl mt-3 mx-auto text-sm sm:text-base">
+            A collection of my technical certifications, demonstrating continuous learning and upskilling in modern technologies.
           </p>
         </motion.div>
 

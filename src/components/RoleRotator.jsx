@@ -19,26 +19,26 @@ const RoleRotator = () => {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentRole((prev) => (prev + 1) % roles.length);
-    }, 3000);
+    }, 3200);
     return () => clearInterval(interval);
   }, []);
 
   return (
-    <div className="relative h-16 md:h-12 w-full overflow-hidden mt-3 hero-role-rotator">
-      <AnimatePresence initial={false}>
+    <div className="relative h-8 w-full overflow-hidden mt-1 hero-role-rotator">
+      <AnimatePresence initial={false} mode="wait">
         <motion.div
           key={currentRole}
-          initial={{ y: "100%", opacity: 0, filter: "blur(4px)" }}
-          animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-          exit={{ y: "-100%", opacity: 0, filter: "blur(4px)" }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0 flex items-start justify-center lg:justify-start"
+          initial={{ y: '80%', opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: '-80%', opacity: 0 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute inset-0 flex items-center justify-start"
         >
-          <div className="text-lg md:text-xl text-slate-500 dark:text-slate-500 font-medium leading-tight text-center lg:text-left w-full">
+          <div className="font-label text-xs sm:text-[13px] text-[#D3FBFF]/90 tracking-[0.04em] truncate max-w-full">
             <ScrambledText
               className="hero-role-scramble"
-              radius={100}
-              duration={1.2}
+              radius={80}
+              duration={1.0}
               speed={0.5}
               scrambleChars=".:"
             >

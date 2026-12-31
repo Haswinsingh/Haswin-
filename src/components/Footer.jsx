@@ -3,64 +3,97 @@ import { Github, Linkedin, Instagram, Mail, ArrowUp } from 'lucide-react';
 
 const Footer = () => {
   const scrollToTop = () => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({
       top: 0,
-      behavior: 'smooth'
+      behavior: prefersReduced ? 'auto' : 'smooth',
     });
   };
 
   return (
-    <footer className="bg-white/50 dark:bg-slate-950/50 backdrop-blur-sm border-t border-slate-200 dark:border-slate-800 py-12 transition-colors duration-300">
+    <footer className="relative bg-[var(--bg-nav-glass)] backdrop-blur-md border-t border-[var(--border-color)] py-12 transition-colors duration-300">
       <div className="container-custom">
-        <div className="flex flex-col md:flex-row justify-between items-center mb-8">
-          
-          <div className="mb-6 md:mb-0 text-center md:text-left">
-            <a href="#home" className="text-xl font-bold tracking-tight text-slate-900 dark:text-white group inline-block mb-2">
-              <span className="text-primary-600 dark:text-primary-400">&lt;</span>
-              Haswin.
-              <span className="text-primary-600 dark:text-primary-400">/&gt;</span>
+        <div className="flex flex-col md:flex-row justify-between items-center gap-8 mb-8">
+          <div className="text-center md:text-left">
+            <a
+              href="#home"
+              className="inline-flex items-center gap-2 font-display text-3xl tracking-[0.12em] text-[var(--text-primary)] uppercase mb-1.5"
+            >
+              <span className="w-2 h-2 rounded-full bg-sunset-orange" aria-hidden="true" />
+              HASWIN<span className="text-sunset-orange">.</span>
             </a>
-            <p className="text-slate-500 dark:text-slate-400 text-sm">
+            <p className="text-[var(--text-secondary)] text-sm">
               Building, learning, and creating with technology.
             </p>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-6 mb-6 md:mb-0 text-sm font-medium text-slate-600 dark:text-slate-400">
-            <a href="#about" className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">About</a>
-            <a href="#projects" className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Projects</a>
-            <a href="#experience" className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Experience</a>
-            <a href="#contact" className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Contact</a>
-          </div>
+          <nav
+            aria-label="Footer navigation"
+            className="flex flex-wrap justify-center gap-x-6 gap-y-2 font-label text-xs uppercase tracking-[0.14em] text-[var(--text-secondary)]"
+          >
+            <a href="#home" className="hover:text-[#FFE066] transition-colors">Home</a>
+            <a href="#projects" className="hover:text-[#FFE066] transition-colors">Projects</a>
+            <a href="#arena" className="hover:text-[#FFE066] transition-colors">Arena</a>
+            <a href="#about" className="hover:text-[#FFE066] transition-colors">About</a>
+            <a href="#experience" className="hover:text-[#FFE066] transition-colors">Experience</a>
+            <a href="#achievements" className="hover:text-[#FFE066] transition-colors">Achievements</a>
+            <a href="#certifications" className="hover:text-[#FFE066] transition-colors">Certifications</a>
+            <a href="#skills" className="hover:text-[#FFE066] transition-colors">Skills</a>
+            <a href="#contact" className="hover:text-[#FFE066] transition-colors">Contact</a>
+          </nav>
 
-          <div className="flex space-x-4">
-            <a href="https://github.com/Haswinsingh" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" aria-label="GitHub">
-              <Github size={20} />
+          <div className="flex items-center gap-3">
+            <a
+              href="https://github.com/Haswinsingh"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="w-9 h-9 rounded-lg border border-[var(--border-color)] flex items-center justify-center text-[var(--text-secondary)] hover:text-electric-cyan hover:border-electric-cyan/60 transition-colors"
+            >
+              <Github size={17} />
             </a>
-            <a href="https://www.linkedin.com/in/haswin-singh-a-k-33266a328" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" aria-label="LinkedIn">
-              <Linkedin size={20} />
+            <a
+              href="https://www.linkedin.com/in/haswin-singh-a-k-33266a328"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="w-9 h-9 rounded-lg border border-[var(--border-color)] flex items-center justify-center text-[var(--text-secondary)] hover:text-electric-cyan hover:border-electric-cyan/60 transition-colors"
+            >
+              <Linkedin size={17} />
             </a>
-            <a href="https://www.instagram.com/_haswin_812_" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" aria-label="Instagram">
-              <Instagram size={20} />
+            <a
+              href="https://www.instagram.com/_haswin_812_"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              className="w-9 h-9 rounded-lg border border-[var(--border-color)] flex items-center justify-center text-[var(--text-secondary)] hover:text-coral-pink hover:border-coral-pink/60 transition-colors"
+            >
+              <Instagram size={17} />
             </a>
-            <a href="mailto:haswinsinghak@gmail.com" className="text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" aria-label="Email">
-              <Mail size={20} />
+            <a
+              href="mailto:haswinsinghak@gmail.com"
+              aria-label="Email"
+              className="w-9 h-9 rounded-lg border border-[var(--border-color)] flex items-center justify-center text-[var(--text-secondary)] hover:text-sunset-orange hover:border-sunset-orange/60 transition-colors"
+            >
+              <Mail size={17} />
             </a>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-slate-500 dark:text-slate-400 text-sm mb-4 md:mb-0">
-            © 2026 Haswin Singh A K. All rights reserved.
+        <div className="pt-7 border-t border-[var(--border-color)] flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p className="font-label text-xs text-[var(--text-muted)] tracking-[0.06em]">
+            © 2026 HASWIN SINGH A K. ALL RIGHTS RESERVED.
           </p>
-          
-          <button 
+
+          <button
+            type="button"
             onClick={scrollToTop}
-            className="flex items-center space-x-2 text-sm font-medium text-slate-500 hover:text-primary-600 dark:text-slate-400 dark:hover:text-primary-400 transition-colors group"
+            className="inline-flex items-center gap-2.5 font-label text-xs uppercase tracking-[0.14em] text-[var(--text-secondary)] hover:text-sunset-orange transition-colors group"
           >
             <span>Back to Top</span>
-            <div className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center group-hover:-translate-y-1 transition-transform">
-              <ArrowUp size={16} />
-            </div>
+            <span className="w-8 h-8 rounded-full bg-[var(--pill-bg)] border border-[var(--border-color)] group-hover:border-sunset-orange/60 flex items-center justify-center transition-transform group-hover:-translate-y-0.5">
+              <ArrowUp size={15} aria-hidden="true" />
+            </span>
           </button>
         </div>
       </div>

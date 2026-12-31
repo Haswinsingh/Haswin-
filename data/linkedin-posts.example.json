@@ -1,0 +1,32 @@
+{
+  "featuredPostId": "post-with-image",
+  "posts": [
+    {
+      "id": "post-with-image",
+      "text": "Replace this with the exact text from your LinkedIn post.\n\nLine breaks are preserved safely as plain text.",
+      "publishedAt": "2026-10-15T10:30:00Z",
+      "url": "https://www.linkedin.com/posts/haswin-singh-a-k-33266a328_replace-with-real-post-slug",
+      "mediaType": "image",
+      "mediaUrl": "/Award.png",
+      "mediaAlt": "Optional description of the post image"
+    },
+    {
+      "id": "post-with-video",
+      "text": "Example entry for a LinkedIn video post. Provide a thumbnail image URL (HTTPS or a local file in Public/).",
+      "publishedAt": "2026-09-20T08:00:00Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:REPLACE_WITH_REAL_ID/",
+      "mediaType": "video",
+      "mediaUrl": "/hackathon%201.png",
+      "mediaAlt": "Demo video thumbnail"
+    },
+    {
+      "id": "text-only-post",
+      "text": "Example entry for a text-only LinkedIn post. Omit mediaUrl or set it to null and the card adapts gracefully without an empty image box.",
+      "publishedAt": "2026-08-10T14:15:00Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:REPLACE_WITH_REAL_ID/",
+      "mediaType": "none",
+      "mediaUrl": null,
+      "mediaAlt": ""
+    }
+  ]
+}

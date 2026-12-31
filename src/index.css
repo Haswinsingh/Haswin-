@@ -3,133 +3,239 @@
 @tailwind utilities;
 
 :root {
-  --bg-primary: #ffffff;
-  --bg-secondary: #f8fafc;
-  --bg-card: #ffffff;
-  --bg-card-hover: #f8fafc;
-  --bg-card-glass: rgba(255, 255, 255, 0.85);
+  --bg-primary: #FFF6FA;
+  --bg-secondary: #FCEEF5;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #FFF2F7;
+  --bg-card-glass: rgba(255, 255, 255, 0.88);
+  --bg-nav-glass: rgba(255, 246, 250, 0.88);
 
-  --text-primary: #0f172a;
-  --text-secondary: #64748b;
-  --text-muted: #94a3b8;
+  --text-primary: #1B0928;
+  --text-secondary: #5C3159;
+  --text-muted: #84557D;
 
-  --border-color: #e2e8f0;
-  --border-glass: rgba(59, 130, 246, 0.15);
+  --border-color: rgba(145, 36, 95, 0.16);
+  --border-glass: rgba(255, 46, 126, 0.24);
 
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
+  --accent: #E04B09;
+  --accent-hover: #BC3A05;
+  --accent-cyan: #007580;
+  --accent-pink: #C91863;
+  --accent-gold: #D98200;
 
-  --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.08);
-  --shadow-inner: inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  --pill-bg: #f1f5f9;
-  
-  --carousel-bg: #f8fafc;
+  --shadow-card: 0 18px 44px rgba(100, 14, 62, 0.14);
+  --shadow-inner: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --pill-bg: rgba(217, 46, 122, 0.08);
+  --carousel-bg: #FFFFFF;
 
-  --nav-text: #334155;
-  --nav-text-hover: #0f172a;
-  --nav-active-text: #0f172a;
+  --nav-text: #4F204D;
+  --nav-text-hover: #E04B09;
+  --nav-active-text: #FFFFFF;
 }
 
 .dark {
-  --bg-primary: #020617;
-  --bg-secondary: #0f172a;
-  --bg-card: #111827;
-  --bg-card-hover: #172033;
-  --bg-card-glass: rgba(15, 23, 42, 0.82);
+  --bg-primary: #11061D;
+  --bg-secondary: #1A082A;
+  --bg-card: #240B34;
+  --bg-card-hover: #301044;
+  --bg-card-glass: rgba(34, 10, 48, 0.78);
+  --bg-nav-glass: rgba(16, 5, 26, 0.84);
 
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --text-primary: #FFF4F8;
+  --text-secondary: #F0CBE0;
+  --text-muted: #BD8DB0;
 
-  --border-color: #1e293b;
-  --border-glass: rgba(255, 255, 255, 0.08);
+  --border-color: rgba(255, 101, 136, 0.22);
+  --border-glass: rgba(255, 123, 41, 0.26);
 
-  --accent: #3b82f6;
-  --accent-hover: #2563eb;
+  --accent: #FF8A2B;
+  --accent-hover: #FFA24A;
+  --accent-cyan: #FFD85C;
+  --accent-pink: #FF2E7E;
+  --accent-gold: #FFE066;
 
-  --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.35);
-  --shadow-inner: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  --pill-bg: rgba(30, 41, 59, 0.5);
-  
-  --carousel-bg: #111827;
+  --shadow-card: 0 24px 64px rgba(8, 2, 18, 0.68);
+  --shadow-inner: inset 0 1px 0 rgba(255, 200, 150, 0.1);
+  --pill-bg: rgba(74, 14, 46, 0.68);
+  --carousel-bg: #240B34;
 
-  --nav-text: #cbd5e1;
-  --nav-text-hover: #ffffff;
-  --nav-active-text: #0f172a;
+  --nav-text: #F2CFE2;
+  --nav-text-hover: #FFD85C;
+  --nav-active-text: #140620;
 }
 
 @layer base {
-  html, body, #root {
+  html,
+  body,
+  #root {
     width: 100%;
-    min-width: 100%;
+    max-width: 100vw;
     min-height: 100%;
     margin: 0;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
-  
+
   html {
     @apply scroll-smooth;
+    font-family: 'Montserrat', system-ui, sans-serif;
   }
-  
+
   body {
     @apply antialiased;
     box-sizing: border-box;
     background-color: var(--bg-primary);
     color: var(--text-primary);
   }
+
+  :focus-visible {
+    outline: 2px solid #FFD85C;
+    outline-offset: 2px;
+  }
 }
 
 @layer components {
   .btn-primary {
-    @apply px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-xl transition-all duration-300 shadow-sm shadow-primary-500/20 active:scale-95 flex items-center justify-center gap-2;
+    background: linear-gradient(135deg, #FF7B29 0%, #FF2E7E 100%);
+    @apply px-6 py-3 text-[#180512] font-extrabold uppercase tracking-wider text-sm rounded-lg transition-all duration-200 active:scale-[0.98] inline-flex items-center justify-center gap-2;
+    box-shadow: 0 10px 30px rgba(255, 46, 126, 0.34), 0 0 18px rgba(255, 123, 41, 0.25);
   }
-  
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #FFA042 0%, #FF4D94 100%);
+    box-shadow: 0 12px 34px rgba(255, 123, 41, 0.42), 0 0 24px rgba(255, 46, 126, 0.35);
+    transform: translateY(-1px);
+  }
+
   .btn-secondary {
-    @apply px-6 py-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 font-medium rounded-xl transition-all duration-300 active:scale-95 flex items-center justify-center gap-2;
+    @apply px-6 py-3 bg-[#240B34]/90 hover:bg-[#35114A] text-[#FFE066] border border-[#FF8A2B]/65 hover:border-[#FFE066] font-bold uppercase tracking-wider text-sm rounded-lg transition-all duration-200 active:scale-[0.98] inline-flex items-center justify-center gap-2;
+  }
+
+  html:not(.dark) .btn-secondary {
+    @apply bg-[#FF2E7E]/10 hover:bg-[#FF2E7E]/15 text-[#7A0E46] border-[#FF2E7E]/40 hover:border-[#E04B09];
   }
 
   .btn-outline {
-    @apply px-6 py-3 border border-slate-200 hover:border-slate-300 dark:border-slate-700 dark:hover:border-slate-600 bg-transparent text-slate-900 dark:text-slate-100 font-medium rounded-xl transition-all duration-300 active:scale-95 flex items-center justify-center gap-2;
+    @apply px-6 py-3 border border-[var(--border-color)] hover:border-[#FF8A2B]/80 bg-transparent text-[var(--text-primary)] font-semibold uppercase tracking-wider text-sm rounded-lg transition-all duration-200 active:scale-[0.98] inline-flex items-center justify-center gap-2;
   }
-  
+
   .section-padding {
-    @apply py-20 md:py-32;
+    @apply py-20 md:py-28;
   }
-  
+
   .container-custom {
-    @apply max-w-6xl mx-auto px-6 md:px-12 w-full;
+    @apply max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full;
+  }
+
+  .section-eyebrow {
+    font-family: 'Fira Code', ui-monospace, monospace;
+    @apply text-xs sm:text-[13px] tracking-[0.2em] uppercase font-semibold;
+    color: var(--accent-cyan);
   }
 
   .heading-2 {
-    @apply text-3xl md:text-5xl font-bold tracking-tight mb-4 text-slate-900 dark:text-white;
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    @apply text-5xl sm:text-6xl md:text-7xl tracking-[0.04em] leading-[0.96] mb-3 uppercase;
+    color: var(--text-primary);
   }
-  
+
+  .gta-gradient-text {
+    background: linear-gradient(95deg, #FFE066 0%, #FF8A2B 36%, #FF2E7E 76%, #FF6588 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
   .glass-card {
     background: var(--bg-card-glass);
-    backdrop-filter: blur(12px);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border: 1px solid var(--border-glass);
+    box-shadow: var(--shadow-card), var(--shadow-inner);
+  }
+
+  .vice-divider {
+    height: 1.5px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(78, 50, 140, 0.5) 14%,
+      rgba(255, 46, 126, 0.72) 40%,
+      rgba(255, 138, 43, 0.78) 62%,
+      rgba(255, 216, 92, 0.65) 80%,
+      transparent 100%
+    );
   }
 }
 
-/* Custom Scrollbar */
+.font-script-italic {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+}
+
+/* Film grain & cinematic overlays */
+.film-grain {
+  background-image: radial-gradient(rgba(255, 232, 210, 0.09) 0.75px, transparent 0.75px);
+  background-size: 3px 3px;
+}
+
+.perspective-stage {
+  perspective: 1200px;
+}
+
+.billboard-3d {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@keyframes lightLeakDrift {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.68;
+    transform: translate3d(2%, -2%, 0) scale(1.05);
+  }
+}
+
+.light-leak-drift {
+  animation: lightLeakDrift 16s ease-in-out infinite;
+}
+
+@keyframes scrollBounceSoft {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.scroll-bounce-soft {
+  animation: scrollBounceSoft 2.4s ease-in-out infinite;
+}
+
+/* GTA 6 Sunset Scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 9px;
 }
+
 ::-webkit-scrollbar-track {
-  @apply bg-slate-100 dark:bg-slate-900;
+  background: var(--bg-primary);
 }
+
 ::-webkit-scrollbar-thumb {
-  @apply bg-slate-300 dark:bg-slate-700 rounded-full border-2 border-slate-100 dark:border-slate-900;
+  background: linear-gradient(180deg, #4E328C, #FF2E7E, #FF8A2B, #FFE066);
+  border-radius: 9999px;
+  border: 2px solid var(--bg-primary);
 }
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-slate-400 dark:bg-slate-600;
-}
-/* Global Backgrounds */
+
+/* Global GTA 6 Sunset Atmosphere Across Every Section */
 .app {
   position: relative;
   min-height: 100vh;
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .global-background {
@@ -139,13 +245,20 @@
   height: 100vh;
   overflow: hidden;
   z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 45% at 15% 12%, rgba(78, 50, 140, 0.42), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 88% 18%, rgba(255, 46, 126, 0.28), transparent 62%),
+    radial-gradient(ellipse 60% 42% at 50% 62%, rgba(255, 123, 41, 0.16), transparent 65%),
+    radial-gradient(ellipse 50% 42% at 12% 88%, rgba(255, 101, 136, 0.22), transparent 60%),
+    radial-gradient(ellipse 45% 40% at 86% 85%, rgba(255, 216, 92, 0.12), transparent 65%);
 }
 
-.rising-lines-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
+html:not(.dark) .global-background {
+  background:
+    radial-gradient(ellipse 60% 42% at 12% 14%, rgba(78, 50, 140, 0.16), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 88% 18%, rgba(255, 46, 126, 0.14), transparent 62%),
+    radial-gradient(ellipse 55% 40% at 50% 80%, rgba(255, 138, 43, 0.14), transparent 65%);
 }
 
 .cursor-grid-layer {
@@ -159,4 +272,24 @@
   position: relative;
   z-index: 10;
   width: 100%;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .light-leak-drift,
+  .scroll-bounce-soft {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

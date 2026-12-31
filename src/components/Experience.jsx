@@ -34,7 +34,8 @@ const Experience = () => {
   });
 
   return (
-    <section id="experience" className="section-padding relative overflow-hidden">
+    <section id="experience" className="section-padding relative overflow-x-clip">
+      <div className="absolute inset-x-0 top-0 vice-divider" aria-hidden="true" />
       <div className="container-custom relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -43,8 +44,11 @@ const Experience = () => {
           transition={{ duration: 0.5 }}
           className="mb-6 text-center"
         >
-          <h2 className="heading-2">Journey & <span className="text-[var(--accent)]">Experience</span></h2>
-          <p className="text-[var(--text-secondary)] mt-2 font-medium tracking-wide">
+          <span className="section-eyebrow block mb-2">EXPERIENCE &amp; LEADERSHIP // 04</span>
+          <h2 className="heading-2">
+            Journey &amp; <span className="gta-gradient-text">Experience</span>
+          </h2>
+          <p className="text-[var(--text-secondary)] mt-2 font-medium tracking-wide text-sm sm:text-base">
             From learning → building → leading → contributing
           </p>
         </motion.div>
