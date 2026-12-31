@@ -30,6 +30,7 @@ const orderedSections = [
   { id: 'projects', nav: 'projects' },
   { id: 'toolkit', nav: 'toolkit' },
   { id: 'credentials', nav: 'credentials' },
+  { id: 'recent-highlights', nav: 'credentials' },
   { id: 'certifications', nav: 'credentials' },
   { id: 'journey', nav: 'credentials' },
   { id: 'contact', nav: 'contact' },

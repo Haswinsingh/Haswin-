@@ -98,5 +98,20 @@ export const certifications = [
     date: "April 2025",
     credentialId: "d246d795-f58f-4eec-9e09-9a074885c419",
     link: "https://credsverse.com/credentials/d246d795-f58f-4eec-9e09-9a074885c419"
+  },
+  {
+    id: 15,
+    title: "Tata - Data Visualisation: Empowering Business with Effective Insights Job Simulation",
+    issuer: "Tata Group",
+    date: "December 2026",
+    credentialId: "6b344c1d8d180eb03aaffc79",
+    link: "https://www.theforage.com/completion-certificates/ifobHAoMjQs9s6bKS/MyXvBcppsW2FkNYCX_ifobHAoMjQs9s6bKS_6b344a6909fc54cc8c25e219_1798592517862_completion_certificate.pdf"
+  },
+  {
+    id: 16,
+    title: "AWS Cloud Technology Consultant",
+    issuer: "Amazon Web Services",
+    credentialId: "F8RSYO5FCXPC",
+    link: "https://www.coursera.org/account/accomplishments/professional-cert/certificate/F8RSYO5FCXPC"
   }
 ];

@@ -7,6 +7,7 @@ import WhatIBuild from './components/WhatIBuild';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
 import Achievements from './components/Achievements';
+import RecentHighlights from './components/RecentHighlights';
 import Certifications from './components/Certifications';
 import Experience from './components/Experience';
 import Contact from './components/Contact';
@@ -89,6 +90,7 @@ function App() {
             <Projects />
             <Skills />
             <Achievements />
+            <RecentHighlights />
             <Certifications />
             <Experience />
             <Contact />

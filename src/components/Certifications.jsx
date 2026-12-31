@@ -16,7 +16,14 @@ const getIssuerLogo = (issuer = '') => {
   return null;
 };
 
-const FEATURED_IDS = [5, 6, 4, 2, 13, 10];
+const getIssuerMark = (issuer = '') => {
+  const normalized = issuer.toLowerCase();
+  if (normalized.includes('tata')) return 'TATA';
+  if (normalized.includes('amazon') || normalized.includes('aws')) return 'AWS';
+  return null;
+};
+
+const FEATURED_IDS = [15, 16, 5, 6, 4, 13];
 const INITIAL_COUNT = 6;
 
 const orderedCertifications = [
@@ -51,6 +58,7 @@ const Certifications = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
           {featuredPair.map((cert, idx) => {
             const logo = getIssuerLogo(cert.issuer);
+            const mark = getIssuerMark(cert.issuer);
             return (
               <motion.article
                 key={cert.id}
@@ -65,12 +73,15 @@ const Certifications = () => {
                     {logo ? (
                       <img
                         src={logo}
-                        alt=""
-                        aria-hidden="true"
+                        alt={`${cert.issuer} logo`}
                         loading="lazy"
                         decoding="async"
                         className="w-full h-full object-contain"
                       />
+                    ) : mark ? (
+                      <span className="font-display text-lg tracking-wider text-[#FF7B29]">
+                        {mark}
+                      </span>
                     ) : (
                       <Award size={24} className="text-[#FF7B29]" aria-hidden="true" />
                     )}
@@ -83,9 +94,16 @@ const Certifications = () => {
                     <h3 className="text-lg sm:text-xl font-bold text-[#F5F2FF] leading-snug mb-1.5">
                       {cert.title}
                     </h3>
-                    <p className="font-label text-xs text-[#988EB8]">
-                      Issued {cert.date}
-                    </p>
+                    {cert.date && (
+                      <p className="font-label text-xs text-[#988EB8]">
+                        Issued {cert.date}
+                      </p>
+                    )}
+                    {cert.credentialId && (
+                      <p className="font-label text-[11px] text-[#B4ABD0] mt-1 break-all">
+                        ID: {cert.credentialId}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -93,10 +111,10 @@ const Certifications = () => {
                   href={cert.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`View credential: ${cert.title} issued by ${cert.issuer} (opens in new tab)`}
+                  aria-label={`Show credential: ${cert.title} issued by ${cert.issuer} (opens in new tab)`}
                   className="btn-outline shrink-0 self-start sm:self-center text-[11px] min-h-[40px] relative z-10"
                 >
-                  View Credential
+                  Show Credential
                   <ExternalLink size={13} aria-hidden="true" />
                 </a>
               </motion.article>
@@ -120,8 +138,7 @@ const Certifications = () => {
                 {logo && (
                   <img
                     src={logo}
-                    alt=""
-                    aria-hidden="true"
+                    alt={`${cert.issuer} watermark`}
                     loading="lazy"
                     decoding="async"
                     className="absolute -right-4 -bottom-4 w-24 h-24 object-contain opacity-[0.07] group-hover:opacity-[0.13] transition-opacity pointer-events-none"
@@ -140,9 +157,11 @@ const Certifications = () => {
                     {cert.title}
                   </h3>
 
-                  <p className="font-label text-[11px] text-[#988EB8]">
-                    Issued {cert.date}
-                  </p>
+                  {cert.date && (
+                    <p className="font-label text-[11px] text-[#988EB8]">
+                      Issued {cert.date}
+                    </p>
+                  )}
 
                   {cert.credentialId && (
                     <p className="font-label text-[10px] text-[#988EB8] mt-1 break-all">
@@ -156,10 +175,10 @@ const Certifications = () => {
                     href={cert.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`View credential: ${cert.title} issued by ${cert.issuer} (opens in new tab)`}
-                    className="inline-flex items-center gap-1.5 min-h-[36px] py-1.5 font-label text-[11px] uppercase tracking-[0.12em] text-[#FF7B29] hover:text-[#00F0FF] transition-colors font-semibold"
+                    aria-label={`Show credential: ${cert.title} issued by ${cert.issuer} (opens in new tab)`}
+                    className="inline-flex items-center gap-1.5 min-h-[40px] py-1.5 font-label text-[11px] uppercase tracking-[0.12em] text-[#FF7B29] hover:text-[#00F0FF] transition-colors font-semibold"
                   >
-                    View Credential
+                    Show Credential
                     <ExternalLink size={12} aria-hidden="true" />
                   </a>
                 </div>
