@@ -10,7 +10,6 @@ export const skills = {
   frontend: [
     "HTML",
     "CSS",
-    "JavaScript",
     "React.js",
     "Vite",
     "Tailwind CSS",
@@ -32,14 +31,15 @@ export const skills = {
     "Figma",
     "Canva",
     "UI Design",
-    "UX Design"
+    "UX Design",
+    "Prototyping"
   ],
   tools: [
+    "Git",
+    "GitHub",
     "Antigravity",
     "Rocket",
-    "Replit",
-    "Git",
-    "GitHub"
+    "Replit"
   ],
   os: [
     "Linux",
@@ -48,8 +48,8 @@ export const skills = {
 };
 
 export const currentlyLearning = [
-  "GATE Preparation",
   "Fundamentals of Cybersecurity",
   "Computer Networks",
-  "Artificial Intelligence"
+  "Artificial Intelligence",
+  "GATE preparation"
 ];

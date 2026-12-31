@@ -2,66 +2,33 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --bg-primary: #FFF6FA;
-  --bg-secondary: #FCEEF5;
-  --bg-card: #FFFFFF;
-  --bg-card-hover: #FFF2F7;
-  --bg-card-glass: rgba(255, 255, 255, 0.88);
-  --bg-nav-glass: rgba(255, 246, 250, 0.88);
-
-  --text-primary: #1B0928;
-  --text-secondary: #5C3159;
-  --text-muted: #84557D;
-
-  --border-color: rgba(145, 36, 95, 0.16);
-  --border-glass: rgba(255, 46, 126, 0.24);
-
-  --accent: #E04B09;
-  --accent-hover: #BC3A05;
-  --accent-cyan: #007580;
-  --accent-pink: #C91863;
-  --accent-gold: #D98200;
-
-  --shadow-card: 0 18px 44px rgba(100, 14, 62, 0.14);
-  --shadow-inner: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --pill-bg: rgba(217, 46, 122, 0.08);
-  --carousel-bg: #FFFFFF;
-
-  --nav-text: #4F204D;
-  --nav-text-hover: #E04B09;
-  --nav-active-text: #FFFFFF;
-}
-
+:root,
 .dark {
-  --bg-primary: #11061D;
-  --bg-secondary: #1A082A;
-  --bg-card: #240B34;
-  --bg-card-hover: #301044;
-  --bg-card-glass: rgba(34, 10, 48, 0.78);
-  --bg-nav-glass: rgba(16, 5, 26, 0.84);
+  --bg-primary: #06070D;
+  --bg-secondary: #080C1D;
+  --bg-card: #0E1124;
+  --bg-card-hover: #161A36;
+  --bg-card-glass: rgba(12, 14, 30, 0.8);
+  --bg-nav-glass: rgba(6, 7, 15, 0.88);
 
-  --text-primary: #FFF4F8;
-  --text-secondary: #F0CBE0;
-  --text-muted: #BD8DB0;
+  --text-primary: #F5F2FF;
+  --text-secondary: #D4CBE8;
+  --text-muted: #988EB8;
 
-  --border-color: rgba(255, 101, 136, 0.22);
-  --border-glass: rgba(255, 123, 41, 0.26);
+  --border-color: rgba(152, 142, 184, 0.2);
+  --border-glass: rgba(0, 240, 255, 0.16);
 
-  --accent: #FF8A2B;
-  --accent-hover: #FFA24A;
-  --accent-cyan: #FFD85C;
+  --accent: #FF7B29;
+  --accent-hover: #FF944D;
+  --accent-cyan: #00F0FF;
   --accent-pink: #FF2E7E;
-  --accent-gold: #FFE066;
+  --accent-burgundy: #4A0E2E;
+  --accent-purple: #6E38B8;
 
-  --shadow-card: 0 24px 64px rgba(8, 2, 18, 0.68);
-  --shadow-inner: inset 0 1px 0 rgba(255, 200, 150, 0.1);
-  --pill-bg: rgba(74, 14, 46, 0.68);
-  --carousel-bg: #240B34;
-
-  --nav-text: #F2CFE2;
-  --nav-text-hover: #FFD85C;
-  --nav-active-text: #140620;
+  --shadow-card: 0 22px 55px rgba(3, 4, 12, 0.72);
+  --shadow-inner: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --pill-bg: rgba(30, 22, 54, 0.62);
+  --carousel-bg: #0E1124;
 }
 
 @layer base {
@@ -78,6 +45,7 @@
   html {
     @apply scroll-smooth;
     font-family: 'Montserrat', system-ui, sans-serif;
+    color-scheme: dark;
   }
 
   body {
@@ -88,7 +56,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #FFD85C;
+    outline: 2px solid #00F0FF;
     outline-offset: 2px;
   }
 }
@@ -96,30 +64,30 @@
 @layer components {
   .btn-primary {
     background: linear-gradient(135deg, #FF7B29 0%, #FF2E7E 100%);
-    @apply px-6 py-3 text-[#180512] font-extrabold uppercase tracking-wider text-sm rounded-lg transition-all duration-200 active:scale-[0.98] inline-flex items-center justify-center gap-2;
-    box-shadow: 0 10px 30px rgba(255, 46, 126, 0.34), 0 0 18px rgba(255, 123, 41, 0.25);
+    @apply px-6 py-3 text-[#120612] font-bold uppercase tracking-wider text-xs sm:text-sm rounded-xl transition-all duration-200 active:scale-[0.98] inline-flex items-center justify-center gap-2;
+    box-shadow: 0 10px 28px rgba(255, 46, 126, 0.28), 0 0 18px rgba(255, 123, 41, 0.22);
   }
 
   .btn-primary:hover {
-    background: linear-gradient(135deg, #FFA042 0%, #FF4D94 100%);
-    box-shadow: 0 12px 34px rgba(255, 123, 41, 0.42), 0 0 24px rgba(255, 46, 126, 0.35);
+    background: linear-gradient(135deg, #FF944D 0%, #FF4D94 100%);
+    box-shadow: 0 12px 32px rgba(255, 123, 41, 0.36), 0 0 22px rgba(255, 46, 126, 0.3);
     transform: translateY(-1px);
   }
 
   .btn-secondary {
-    @apply px-6 py-3 bg-[#240B34]/90 hover:bg-[#35114A] text-[#FFE066] border border-[#FF8A2B]/65 hover:border-[#FFE066] font-bold uppercase tracking-wider text-sm rounded-lg transition-all duration-200 active:scale-[0.98] inline-flex items-center justify-center gap-2;
-  }
-
-  html:not(.dark) .btn-secondary {
-    @apply bg-[#FF2E7E]/10 hover:bg-[#FF2E7E]/15 text-[#7A0E46] border-[#FF2E7E]/40 hover:border-[#E04B09];
+    @apply px-6 py-3 bg-[#0E1124]/90 hover:bg-[#161A36] text-[#D3FBFF] border border-[#00F0FF]/55 hover:border-[#00F0FF] font-bold uppercase tracking-wider text-xs sm:text-sm rounded-xl transition-all duration-200 active:scale-[0.98] inline-flex items-center justify-center gap-2;
   }
 
   .btn-outline {
-    @apply px-6 py-3 border border-[var(--border-color)] hover:border-[#FF8A2B]/80 bg-transparent text-[var(--text-primary)] font-semibold uppercase tracking-wider text-sm rounded-lg transition-all duration-200 active:scale-[0.98] inline-flex items-center justify-center gap-2;
+    @apply px-5 py-2.5 border border-[var(--border-color)] hover:border-[#FF7B29]/70 bg-transparent text-[var(--text-primary)] font-semibold uppercase tracking-wider text-xs rounded-xl transition-all duration-200 active:scale-[0.98] inline-flex items-center justify-center gap-2;
   }
 
   .section-padding {
-    @apply py-20 md:py-28;
+    @apply py-20 md:py-28 scroll-mt-28;
+  }
+
+  section[id] {
+    @apply scroll-mt-28;
   }
 
   .container-custom {
@@ -128,18 +96,18 @@
 
   .section-eyebrow {
     font-family: 'Fira Code', ui-monospace, monospace;
-    @apply text-xs sm:text-[13px] tracking-[0.2em] uppercase font-semibold;
+    @apply text-xs tracking-[0.2em] uppercase font-medium;
     color: var(--accent-cyan);
   }
 
   .heading-2 {
     font-family: 'Bebas Neue', Impact, sans-serif;
-    @apply text-5xl sm:text-6xl md:text-7xl tracking-[0.04em] leading-[0.96] mb-3 uppercase;
+    @apply text-5xl sm:text-6xl md:text-7xl tracking-[0.04em] leading-[0.95] uppercase;
     color: var(--text-primary);
   }
 
-  .gta-gradient-text {
-    background: linear-gradient(95deg, #FFE066 0%, #FF8A2B 36%, #FF2E7E 76%, #FF6588 100%);
+  .coastal-gradient-text {
+    background: linear-gradient(95deg, #FF7B29 0%, #FF2E7E 52%, #00F0FF 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -154,70 +122,49 @@
   }
 
   .vice-divider {
-    height: 1.5px;
+    height: 1px;
     background: linear-gradient(
       90deg,
       transparent 0%,
-      rgba(78, 50, 140, 0.5) 14%,
-      rgba(255, 46, 126, 0.72) 40%,
-      rgba(255, 138, 43, 0.78) 62%,
-      rgba(255, 216, 92, 0.65) 80%,
+      rgba(110, 56, 184, 0.45) 18%,
+      rgba(255, 46, 126, 0.52) 45%,
+      rgba(255, 123, 41, 0.55) 68%,
+      rgba(0, 240, 255, 0.45) 85%,
       transparent 100%
     );
   }
 }
 
-.font-script-italic {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
+/* Diagonal metallic glint hover on achievement cards */
+.award-glint-card::after {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.08) 49%,
+    transparent 60%
+  );
+  transform: translateX(-85%);
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  mix-blend-mode: overlay;
 }
 
-/* Film grain & cinematic overlays */
+.award-glint-card:hover::after {
+  transform: translateX(85%);
+}
+
+/* Film grain texture */
 .film-grain {
-  background-image: radial-gradient(rgba(255, 232, 210, 0.09) 0.75px, transparent 0.75px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 0.75px, transparent 0.75px);
   background-size: 3px 3px;
 }
 
-.perspective-stage {
-  perspective: 1200px;
-}
-
-.billboard-3d {
-  transform-style: preserve-3d;
-  will-change: transform;
-}
-
-@keyframes lightLeakDrift {
-  0%, 100% {
-    opacity: 0.45;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    opacity: 0.68;
-    transform: translate3d(2%, -2%, 0) scale(1.05);
-  }
-}
-
-.light-leak-drift {
-  animation: lightLeakDrift 16s ease-in-out infinite;
-}
-
-@keyframes scrollBounceSoft {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(5px);
-  }
-}
-
-.scroll-bounce-soft {
-  animation: scrollBounceSoft 2.4s ease-in-out infinite;
-}
-
-/* GTA 6 Sunset Scrollbar */
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 9px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -225,12 +172,11 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #4E328C, #FF2E7E, #FF8A2B, #FFE066);
+  background: linear-gradient(180deg, #4A0E2E, #FF2E7E, #FF7B29, #00F0FF);
   border-radius: 9999px;
-  border: 2px solid var(--bg-primary);
 }
 
-/* Global GTA 6 Sunset Atmosphere Across Every Section */
+/* Global Deep Navy + Charcoal + Burgundy Coastal Glow */
 .app {
   position: relative;
   min-height: 100vh;
@@ -247,18 +193,10 @@
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 65% 45% at 15% 12%, rgba(78, 50, 140, 0.42), transparent 60%),
-    radial-gradient(ellipse 55% 45% at 88% 18%, rgba(255, 46, 126, 0.28), transparent 62%),
-    radial-gradient(ellipse 60% 42% at 50% 62%, rgba(255, 123, 41, 0.16), transparent 65%),
-    radial-gradient(ellipse 50% 42% at 12% 88%, rgba(255, 101, 136, 0.22), transparent 60%),
-    radial-gradient(ellipse 45% 40% at 86% 85%, rgba(255, 216, 92, 0.12), transparent 65%);
-}
-
-html:not(.dark) .global-background {
-  background:
-    radial-gradient(ellipse 60% 42% at 12% 14%, rgba(78, 50, 140, 0.16), transparent 60%),
-    radial-gradient(ellipse 55% 45% at 88% 18%, rgba(255, 46, 126, 0.14), transparent 62%),
-    radial-gradient(ellipse 55% 40% at 50% 80%, rgba(255, 138, 43, 0.14), transparent 65%);
+    radial-gradient(ellipse 62% 44% at 12% 14%, rgba(12, 22, 58, 0.65), transparent 62%),
+    radial-gradient(ellipse 52% 40% at 88% 18%, rgba(74, 14, 46, 0.45), transparent 60%),
+    radial-gradient(ellipse 48% 40% at 82% 82%, rgba(255, 123, 41, 0.11), transparent 62%),
+    radial-gradient(ellipse 44% 38% at 14% 84%, rgba(0, 240, 255, 0.08), transparent 62%);
 }
 
 .cursor-grid-layer {
@@ -274,15 +212,9 @@ html:not(.dark) .global-background {
   width: 100%;
 }
 
-/* Respect user motion preferences */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .light-leak-drift,
-  .scroll-bounce-soft {
-    animation: none !important;
   }
 
   *,

@@ -2,6 +2,7 @@ export const projects = [
   {
     id: 1,
     title: "EV Secura",
+    role: "Embedded Systems & IoT Developer",
     category: "EMBEDDED SYSTEMS • IoT • SAFETY",
     year: "[YEAR]",
     image: "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1772&q=80",
@@ -27,6 +28,7 @@ export const projects = [
   {
     id: 2,
     title: "JAMFREE",
+    role: "Full-Stack Developer & UI Designer",
     category: "FULL-STACK • SMART CITY • TRAFFIC MANAGEMENT",
     year: "[YEAR]",
     image: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80",
@@ -53,6 +55,7 @@ export const projects = [
   {
     id: 3,
     title: "Script Engine",
+    role: "Full-Stack Developer & Frontend Architect",
     category: "FULL-STACK • PRODUCTIVITY • SCRIPTWRITING",
     year: "[YEAR]",
     image: "https://images.unsplash.com/photo-1542204165-65bf26472b9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80",

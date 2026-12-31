@@ -1,121 +1,194 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Award } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Award, ExternalLink, ChevronDown, ChevronUp } from 'lucide-react';
 import { certifications } from '../data/certifications';
-import OptionWheel from './OptionWheel';
-import './Certifications.css';
-import './CertificationCarousel.css';
+import SectionHeader from './SectionHeader';
 
 import googleLogo from '../assets/logos/google.svg';
 import mongodbLogo from '../assets/logos/mongodb.svg';
 import ulsaLogo from '../assets/logos/ulsa.svg';
 
-const getIssuerLogo = (issuer = "") => {
+const getIssuerLogo = (issuer = '') => {
   const normalized = issuer.toLowerCase();
-  if (normalized.includes("google")) return googleLogo;
-  if (normalized.includes("mongodb")) return mongodbLogo;
-  if (normalized.includes("latino") || normalized.includes("ulsa")) return ulsaLogo;
+  if (normalized.includes('google')) return googleLogo;
+  if (normalized.includes('mongodb')) return mongodbLogo;
+  if (normalized.includes('latino') || normalized.includes('ulsa')) return ulsaLogo;
   return null;
 };
 
-const Certifications = () => {
-  const [selectedCertification, setSelectedCertification] = useState(0);
+const FEATURED_IDS = [5, 6, 4, 2, 13, 10];
+const INITIAL_COUNT = 6;
 
-  const currentCertification = certifications[selectedCertification];
+const orderedCertifications = [
+  ...FEATURED_IDS.map((id) => certifications.find((c) => c.id === id)).filter(Boolean),
+  ...certifications.filter((c) => !FEATURED_IDS.includes(c.id)),
+];
+
+const Certifications = () => {
+  const prefersReduced = useReducedMotion();
+  const [showAll, setShowAll] = useState(false);
+
+  const visibleCerts = showAll
+    ? orderedCertifications
+    : orderedCertifications.slice(0, INITIAL_COUNT);
+
+  const featuredPair = visibleCerts.slice(0, 2);
+  const badgeGrid = visibleCerts.slice(2);
 
   return (
-    <section id="certifications" className="certifications-section">
+    <section id="certifications" aria-labelledby="certifications-heading" className="section-padding relative overflow-x-clip">
       <div className="absolute inset-x-0 top-0 vice-divider" aria-hidden="true" />
-      {/* Subtle Background Grid */}
-      <div className="cert-bg-grid opacity-60"></div>
-
       <div className="container-custom relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mb-8 md:mb-12 text-center"
-        >
-          <span className="section-eyebrow block mb-2">CREDENTIALS // 06</span>
-          <h2 className="heading-2">
-            Certifications &amp; <span className="gta-gradient-text">Credentials</span>
-          </h2>
-          <p className="text-[var(--text-secondary)] max-w-2xl mt-3 mx-auto text-sm sm:text-base">
-            A collection of my technical certifications, demonstrating continuous learning and upskilling in modern technologies.
-          </p>
-        </motion.div>
+        <SectionHeader
+          headingId="certifications-heading"
+          eyebrow="VERIFIED BADGES // CREDENTIALS"
+          titleLead="CERTIFICATES AND"
+          titleAccent="CREDENTIALS."
+          description="Direct credential badges issued by Google Cloud, MongoDB, and technical organizations."
+        />
 
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-8">
-          
-          <div className="w-full lg:w-1/2 h-[350px] lg:h-[500px] relative pointer-events-auto">
-            <OptionWheel
-              items={certifications.map(cert => cert.title)}
-              defaultSelected={0}
-              side="left"
-              fontSize={1.8}
-              spacing={2.0}
-              curve={1}
-              tilt={6}
-              blur={2}
-              fade={0.25}
-              smoothing={200}
-              inset={20}
-              loop={false}
-              draggable
-              textColor="var(--text-secondary)"
-              activeColor="var(--text-primary)"
-              onChange={(index) => setSelectedCertification(index)}
-            />
-          </div>
-
-          <div className="w-full lg:w-1/2 flex justify-center lg:justify-end">
-            <AnimatePresence mode="wait">
-              {currentCertification && (
-                <motion.div
-                  key={selectedCertification}
-                  initial={{ opacity: 0, scale: 0.95, y: 20 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95, y: -20 }}
-                  transition={{ duration: 0.3 }}
-                  className="w-full max-w-[340px] h-[440px] cert-card-wrapper active relative pointer-events-auto"
-                  style={{ position: 'relative' }}
-                >
-                  <div className="cert-custom-card">
-                    <div className="cert-logo-layer">
-                      {getIssuerLogo(currentCertification.provider || currentCertification.issuer) && (
-                        <img
-                          src={getIssuerLogo(currentCertification.provider || currentCertification.issuer)}
-                          alt=""
-                          loading="lazy"
-                          decoding="async"
-                          className="cert-logo-watermark"
-                          aria-hidden="true"
-                        />
-                      )}
-                    </div>
-
-                    <div className="cert-content-layer">
-                      <div className="cert-header">
-                        <span className="cert-issuer">{currentCertification.provider || currentCertification.issuer}</span>
-                        <span className="cert-icon"><Award size={20} strokeWidth={2.5} /></span>
-                      </div>
-                      <h3 className="cert-title">{currentCertification.title}</h3>
-                      <div className="cert-footer">
-                        <div className="cert-divider"></div>
-                        <span className="cert-date">Issued {currentCertification.issued || currentCertification.issuedDate || currentCertification.date}</span>
-                        <a href={currentCertification.credential || currentCertification.credentialUrl || currentCertification.link} target="_blank" rel="noopener noreferrer" className="cert-btn pointer-events-auto">
-                          View Credential ↗
-                        </a>
-                      </div>
-                    </div>
+        {/* Tier 1: Top 2 Featured Credentials */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
+          {featuredPair.map((cert, idx) => {
+            const logo = getIssuerLogo(cert.issuer);
+            return (
+              <motion.article
+                key={cert.id}
+                initial={prefersReduced ? false : { opacity: 0, filter: 'blur(6px)', y: 14 }}
+                whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.4, delay: idx * 0.06 }}
+                className="relative rounded-2xl glass-card border border-[#00F0FF]/25 hover:border-[#FF7B29]/60 transition-colors p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5 overflow-hidden group"
+              >
+                <div className="flex items-start gap-4 relative z-10">
+                  <div className="w-14 h-14 rounded-2xl bg-[#06070D]/80 border border-white/12 p-2.5 flex items-center justify-center shrink-0">
+                    {logo ? (
+                      <img
+                        src={logo}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-contain"
+                      />
+                    ) : (
+                      <Award size={24} className="text-[#FF7B29]" aria-hidden="true" />
+                    )}
                   </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-          
+
+                  <div>
+                    <span className="font-label text-[10px] uppercase tracking-[0.16em] text-[#00F0FF] block mb-1">
+                      FEATURED • {cert.issuer}
+                    </span>
+                    <h3 className="text-lg sm:text-xl font-bold text-[#F5F2FF] leading-snug mb-1.5">
+                      {cert.title}
+                    </h3>
+                    <p className="font-label text-xs text-[#988EB8]">
+                      Issued {cert.date}
+                    </p>
+                  </div>
+                </div>
+
+                <a
+                  href={cert.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View credential: ${cert.title} issued by ${cert.issuer} (opens in new tab)`}
+                  className="btn-outline shrink-0 self-start sm:self-center text-[11px] min-h-[40px] relative z-10"
+                >
+                  View Credential
+                  <ExternalLink size={13} aria-hidden="true" />
+                </a>
+              </motion.article>
+            );
+          })}
         </div>
+
+        {/* Tier 2: Compact Badge Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {badgeGrid.map((cert, idx) => {
+            const logo = getIssuerLogo(cert.issuer);
+            return (
+              <motion.article
+                key={cert.id}
+                initial={prefersReduced ? false : { opacity: 0, filter: 'blur(6px)', y: 12 }}
+                whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.35, delay: Math.min(idx, 5) * 0.04 }}
+                className="relative rounded-2xl glass-card border border-white/12 hover:border-[#00F0FF]/50 transition-colors p-5 flex flex-col justify-between gap-4 overflow-hidden group"
+              >
+                {logo && (
+                  <img
+                    src={logo}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute -right-4 -bottom-4 w-24 h-24 object-contain opacity-[0.07] group-hover:opacity-[0.13] transition-opacity pointer-events-none"
+                  />
+                )}
+
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between gap-2 mb-2.5">
+                    <span className="font-label text-[10px] uppercase tracking-[0.14em] text-[#00F0FF] font-semibold">
+                      {cert.issuer}
+                    </span>
+                    <Award size={15} className="text-[#FF7B29] shrink-0" aria-hidden="true" />
+                  </div>
+
+                  <h3 className="text-sm sm:text-base font-bold text-[#F5F2FF] leading-snug mb-2">
+                    {cert.title}
+                  </h3>
+
+                  <p className="font-label text-[11px] text-[#988EB8]">
+                    Issued {cert.date}
+                  </p>
+
+                  {cert.credentialId && (
+                    <p className="font-label text-[10px] text-[#988EB8] mt-1 break-all">
+                      ID: {cert.credentialId}
+                    </p>
+                  )}
+                </div>
+
+                <div className="relative z-10 pt-3 border-t border-white/10">
+                  <a
+                    href={cert.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View credential: ${cert.title} issued by ${cert.issuer} (opens in new tab)`}
+                    className="inline-flex items-center gap-1.5 min-h-[36px] py-1.5 font-label text-[11px] uppercase tracking-[0.12em] text-[#FF7B29] hover:text-[#00F0FF] transition-colors font-semibold"
+                  >
+                    View Credential
+                    <ExternalLink size={12} aria-hidden="true" />
+                  </a>
+                </div>
+              </motion.article>
+            );
+          })}
+        </div>
+
+        {orderedCertifications.length > INITIAL_COUNT && (
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              aria-expanded={showAll}
+              className="btn-secondary min-h-[44px] px-6 py-3 text-xs"
+            >
+              {showAll ? (
+                <>
+                  Show fewer credentials <ChevronUp size={15} aria-hidden="true" />
+                </>
+              ) : (
+                <>
+                  View all credentials ({orderedCertifications.length}){' '}
+                  <ChevronDown size={15} aria-hidden="true" />
+                </>
+              )}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

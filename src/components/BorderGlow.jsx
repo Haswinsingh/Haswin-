@@ -21,6 +21,7 @@ const BorderGlow = ({
 
   const handlePointerMove = (e) => {
     if (!containerRef.current) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const rect = containerRef.current.getBoundingClientRect();
     setPosition({
       x: e.clientX - rect.left,

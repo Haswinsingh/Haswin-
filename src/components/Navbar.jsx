@@ -1,22 +1,47 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, Moon, Sun } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Menu, X, RotateCcw } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const navLinks = [
-  { label: 'HOME', href: '#home', id: 'home' },
-  { label: 'PROJECTS', href: '#projects', id: 'projects' },
-  { label: 'ARENA', href: '#arena', id: 'arena' },
-  { label: 'ABOUT', href: '#about', id: 'about' },
-  { label: 'EXPERIENCE', href: '#experience', id: 'experience' },
-  { label: 'SKILLS', href: '#skills', id: 'skills' },
-  { label: 'CONTACT', href: '#contact', id: 'contact' },
+  { label: 'Home', href: '#home', id: 'home' },
+  { label: 'About', href: '#about', id: 'about' },
+  { label: 'Work', href: '#work', id: 'work' },
+  { label: 'Projects', href: '#projects', id: 'projects' },
+  { label: 'Toolkit', href: '#toolkit', id: 'toolkit' },
+  { label: 'Credentials', href: '#credentials', id: 'credentials' },
+  { label: 'Contact', href: '#contact', id: 'contact' },
 ];
 
-const Navbar = ({ darkMode, toggleTheme }) => {
+const mobileNavLinks = [
+  { label: 'Home', href: '#home', id: 'home' },
+  { label: 'About', href: '#about', id: 'about' },
+  { label: 'Work', href: '#work', id: 'work' },
+  { label: 'Projects', href: '#projects', id: 'projects' },
+  { label: 'Toolkit', href: '#toolkit', id: 'toolkit' },
+  { label: 'Credentials', href: '#credentials', id: 'credentials' },
+  { label: 'Journey', href: '#journey', id: 'credentials' },
+  { label: 'Contact', href: '#contact', id: 'contact' },
+];
+
+const orderedSections = [
+  { id: 'home', nav: 'home' },
+  { id: 'about', nav: 'about' },
+  { id: 'work', nav: 'work' },
+  { id: 'projects', nav: 'projects' },
+  { id: 'toolkit', nav: 'toolkit' },
+  { id: 'credentials', nav: 'credentials' },
+  { id: 'certifications', nav: 'credentials' },
+  { id: 'journey', nav: 'credentials' },
+  { id: 'contact', nav: 'contact' },
+];
+
+const Navbar = ({ onReplayOpening }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeId, setActiveId] = useState('home');
+  const toggleBtnRef = useRef(null);
+  const headerRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -24,206 +49,172 @@ const Navbar = ({ darkMode, toggleTheme }) => {
       setScrolled(y > 24);
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       setScrollProgress(Math.min(100, Math.max(0, (y / max) * 100)));
+
+      const scrollBottom = y + window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      if (docHeight - scrollBottom < 60) {
+        setActiveId('contact');
+        return;
+      }
+
+      const triggerY = window.innerHeight * 0.34;
+      let current = 'home';
+      for (const item of orderedSections) {
+        const el = document.getElementById(item.id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= triggerY) {
+          current = item.nav;
+        }
+      }
+      setActiveId(current);
     };
+
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Close mobile drawer on Escape or outside click and restore focus cleanly
   useEffect(() => {
-    const sections = navLinks
-      .map((link) => document.getElementById(link.id))
-      .filter(Boolean);
-
-    if (sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target?.id) {
-          setActiveId(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: '-25% 0px -55% 0px',
-        threshold: [0.1, 0.25, 0.5],
+    if (!isOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setIsOpen(false);
+        toggleBtnRef.current?.focus();
       }
-    );
-
-    sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
-  }, []);
+    };
+    const onPointerDown = (e) => {
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, [isOpen]);
 
   const closeMenu = () => setIsOpen(false);
 
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled || isOpen
-          ? 'bg-[var(--bg-nav-glass)] backdrop-blur-xl border-b border-[var(--border-color)] shadow-[0_10px_35px_rgba(7,2,16,0.35)] py-3'
-          : 'bg-gradient-to-b from-[#0D0517]/75 via-[#0D0517]/35 to-transparent py-4'
-      }`}
-    >
+    <header ref={headerRef} className="fixed top-3 inset-x-0 z-50 px-4 sm:px-6 pointer-events-none">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:px-4 focus:py-2 focus:rounded-md focus:bg-sunset-orange focus:text-[#1A0700] focus:font-bold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#FF7B29] focus:text-[#06070D] focus:font-bold"
       >
-        Skip to content
+        Skip to main content
       </a>
 
-      <div className="container-custom flex items-center justify-between gap-4">
-        {/* Brand Wordmark */}
-        <a
-          href="#home"
-          onClick={closeMenu}
-          className="inline-flex items-center gap-2.5 group rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan"
-        >
-          <span
-            className="w-2.5 h-2.5 rounded-full bg-sunset-orange shadow-[0_0_12px_rgba(255,123,41,0.9)] group-hover:bg-electric-cyan group-hover:shadow-[0_0_12px_rgba(0,240,255,0.9)] transition-all"
-            aria-hidden="true"
-          />
-          <span
-            className={`font-display text-2xl sm:text-[26px] tracking-[0.12em] uppercase leading-none transition-colors ${
-              scrolled || isOpen
-                ? 'text-[var(--text-primary)]'
-                : 'text-[#F5ECFF]'
-            }`}
-          >
-            HASWIN<span className="text-sunset-orange">.</span>
-          </span>
-        </a>
-
-        {/* Desktop Minimal Cinematic Nav */}
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-5 xl:gap-6">
-          {navLinks.map((link) => {
-            const isActive = activeId === link.id;
-            return (
-              <a
-                key={link.id}
-                href={link.href}
-                className={`relative py-1.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors duration-200 ${
-                  isActive
-                    ? 'text-sunset-orange'
-                    : scrolled
-                    ? 'text-[var(--nav-text)] hover:text-[var(--accent-cyan)]'
-                    : 'text-[#F5ECFF]/85 hover:text-electric-cyan'
-                }`}
+      <div
+        className={`pointer-events-auto max-w-6xl mx-auto rounded-2xl transition-all duration-300 border relative overflow-hidden ${
+          scrolled || isOpen
+            ? 'bg-[#06070D]/95 backdrop-blur-xl border-[#00F0FF]/25 shadow-[0_16px_45px_rgba(3,4,12,0.82)]'
+            : 'bg-[#06070D]/80 backdrop-blur-lg border-white/15 shadow-[0_10px_30px_rgba(3,4,12,0.5)]'
+        }`}
+      >
+        <div className="px-3.5 sm:px-6 py-2 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            {onReplayOpening && (
+              <button
+                type="button"
+                data-replay-trigger
+                onClick={() => {
+                  closeMenu();
+                  onReplayOpening();
+                }}
+                title="Play the opening again"
+                aria-label="Play the opening again"
+                className="w-10 h-10 sm:w-9 sm:h-9 rounded-full border border-[#00F0FF]/40 bg-[#080C1D]/90 hover:border-[#FF7B29] hover:text-[#FF7B29] text-[#00F0FF] flex items-center justify-center transition-colors shrink-0"
               >
-                {link.label}
-                {isActive && (
-                  <motion.span
-                    layoutId="nav-active-indicator"
-                    className="absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[#FFE066] via-[#FF8A2B] to-[#FF2E7E]"
-                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                  />
-                )}
-              </a>
-            );
-          })}
-        </nav>
+                <RotateCcw size={15} aria-hidden="true" />
+              </button>
+            )}
 
-        {/* Right HUD Controls */}
-        <div className="hidden lg:flex items-center gap-3">
-          <span
-            role="status"
-            className="hidden xl:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#240B34]/85 border border-[#FFE066]/45 text-[#FFE066] font-label text-[11px] tracking-[0.12em] uppercase"
-          >
-            <span
-              className="w-1.5 h-1.5 rounded-full bg-[#FFE066] shadow-[0_0_8px_#FFE066]"
-              aria-hidden="true"
-            />
-            ONLINE
-          </span>
+            <a
+              href="#home"
+              onClick={closeMenu}
+              className="py-1.5 px-1 font-display text-2xl tracking-[0.12em] text-[#F5F2FF] uppercase leading-none hover:text-[#FF7B29] transition-colors inline-flex items-center min-h-[40px]"
+            >
+              HASWIN<span className="text-[#FF7B29]">.</span>
+            </a>
+          </div>
 
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-            className={`inline-flex items-center justify-center w-9 h-9 rounded-lg border transition-colors ${
-              scrolled
-                ? 'border-[var(--border-color)] text-[var(--text-secondary)] hover:text-[var(--accent-cyan)] hover:border-electric-cyan/60 bg-[var(--bg-card-glass)]'
-                : 'border-white/25 text-[#F5ECFF] hover:text-electric-cyan hover:border-electric-cyan/60 bg-[#190D2B]/65'
-            }`}
-          >
-            {darkMode ? <Sun size={16} /> : <Moon size={16} />}
-          </button>
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1">
+            {navLinks.map((link) => {
+              const isActive = activeId === link.id;
+              return (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`relative px-3.5 py-2 rounded-xl text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
+                    isActive
+                      ? 'text-[#06070D]'
+                      : 'text-[#D4CBE8] hover:text-[#00F0FF]'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#FF7B29] to-[#FF2E7E] -z-10"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    />
+                  )}
+                  {link.label}
+                </a>
+              );
+            })}
+          </nav>
 
-          <a
-            href="#contact"
-            className="px-4 py-2 rounded-lg bg-gradient-to-r from-[#FF7B29] to-[#FF2E7E] hover:from-[#FFA042] hover:to-[#FF4D94] text-[#180512] font-label text-[11px] font-bold uppercase tracking-[0.14em] transition-all shadow-[0_0_20px_rgba(255,46,126,0.3)]"
-          >
-            RESUME SOON
-          </a>
+          <div className="flex items-center gap-2.5">
+            <a
+              href="#contact"
+              className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0E1124] border border-[#00F0FF]/40 hover:border-[#00F0FF] text-[#D3FBFF] font-label text-[11px] uppercase tracking-[0.12em] transition-colors"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-[#00F0FF]" aria-hidden="true" />
+              Open to work
+            </a>
+
+            <button
+              ref={toggleBtnRef}
+              type="button"
+              onClick={() => setIsOpen((prev) => !prev)}
+              aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isOpen}
+              aria-controls="mobile-nav-drawer"
+              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-white/15 bg-[#0E1124] text-[#F5F2FF] hover:border-[#00F0FF] transition-colors"
+            >
+              {isOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
+            </button>
+          </div>
         </div>
 
-        {/* Mobile Controls */}
-        <div className="flex items-center gap-2.5 lg:hidden">
-          <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#240B34]/85 border border-[#FFE066]/45 text-[#FFE066] font-label text-[10px] tracking-[0.12em] uppercase">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#FFE066]" aria-hidden="true" />
-            ONLINE
-          </span>
-
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-            className={`inline-flex items-center justify-center w-9 h-9 rounded-lg border transition-colors ${
-              scrolled || isOpen
-                ? 'border-[var(--border-color)] text-[var(--text-primary)] bg-[var(--bg-card-glass)]'
-                : 'border-white/25 text-[#F5ECFF] bg-[#190D2B]/70'
-            }`}
-          >
-            {darkMode ? <Sun size={16} /> : <Moon size={16} />}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setIsOpen((prev) => !prev)}
-            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={isOpen}
-            aria-controls="mobile-pause-menu"
-            className={`inline-flex items-center justify-center w-10 h-10 rounded-lg border transition-colors ${
-              scrolled || isOpen
-                ? 'border-[var(--border-color)] text-[var(--text-primary)] bg-[var(--bg-card-glass)]'
-                : 'border-white/25 text-[#F5ECFF] bg-[#190D2B]/75'
-            }`}
-          >
-            {isOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Pause-Menu Drawer */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.nav
-            id="mobile-pause-menu"
-            aria-label="Mobile navigation"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:hidden overflow-hidden border-t border-[var(--border-color)] bg-[var(--bg-nav-glass)] backdrop-blur-xl"
-          >
-            <div className="container-custom py-5 flex flex-col gap-3">
-              <div className="flex items-center justify-between text-[11px] font-label uppercase tracking-[0.14em] text-[var(--accent-cyan)] pb-1">
-                <span>ONLINE — OPEN FOR OPPORTUNITIES</span>
-              </div>
-
+        <AnimatePresence>
+          {isOpen && (
+            <motion.nav
+              id="mobile-nav-drawer"
+              aria-label="Mobile navigation"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.22 }}
+              className="lg:hidden overflow-hidden border-t border-white/10 bg-[#06070D]/95 px-4 pb-4 pt-3"
+            >
               <div className="grid grid-cols-2 gap-2.5">
-                {navLinks.map((link) => {
-                  const isActive = activeId === link.id;
+                {mobileNavLinks.map((link) => {
+                  const isActive = activeId === link.id && link.href === `#${link.id}`;
                   return (
                     <a
-                      key={link.id}
+                      key={link.href}
                       href={link.href}
                       onClick={closeMenu}
-                      className={`px-4 py-3 rounded-lg text-xs font-bold uppercase tracking-[0.15em] border transition-colors text-center ${
+                      aria-current={isActive ? 'location' : undefined}
+                      className={`px-3 py-3 min-h-[44px] flex items-center justify-center rounded-xl text-xs font-bold uppercase tracking-[0.14em] text-center border transition-colors ${
                         isActive
-                          ? 'bg-sunset-orange text-[#1A0700] border-sunset-orange'
-                          : 'bg-[var(--bg-card-glass)] text-[var(--text-primary)] border-[var(--border-color)] hover:border-electric-cyan/60'
+                          ? 'bg-gradient-to-r from-[#FF7B29] to-[#FF2E7E] text-[#06070D] border-transparent'
+                          : 'bg-[#0E1124] text-[#D4CBE8] border-white/10 hover:border-[#00F0FF]/60'
                       }`}
                     >
                       {link.label}
@@ -231,27 +222,19 @@ const Navbar = ({ darkMode, toggleTheme }) => {
                   );
                 })}
               </div>
+            </motion.nav>
+          )}
+        </AnimatePresence>
 
-              <a
-                href="#contact"
-                onClick={closeMenu}
-                className="mt-1 w-full py-3 rounded-lg border border-electric-cyan/50 text-center font-label text-xs uppercase tracking-[0.14em] text-[var(--accent-cyan)] bg-electric-cyan/5"
-              >
-                Resume — Coming Soon
-              </a>
-            </div>
-          </motion.nav>
-        )}
-      </AnimatePresence>
-      {/* GTA 6 Scroll Depth Progress Bar */}
-      <div className="absolute inset-x-0 bottom-0 h-[2px] bg-white/5 pointer-events-none" aria-hidden="true">
-        <div
-          className="h-full transition-[width] duration-75"
-          style={{
-            width: `${scrollProgress}%`,
-            background: 'linear-gradient(90deg, #4E328C 0%, #FF2E7E 45%, #FF8A2B 78%, #FFE066 100%)',
-          }}
-        />
+        <div className="h-[2px] w-full bg-white/5" aria-hidden="true">
+          <div
+            className="h-full transition-[width] duration-75"
+            style={{
+              width: `${scrollProgress}%`,
+              background: 'linear-gradient(90deg, #6E38B8 0%, #FF2E7E 40%, #FF7B29 72%, #00F0FF 100%)',
+            }}
+          />
+        </div>
       </div>
     </header>
   );
