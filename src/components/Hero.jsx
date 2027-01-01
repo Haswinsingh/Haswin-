@@ -22,12 +22,13 @@ const MARQUEE_ITEMS = [
   'Figma UI/UX',
 ];
 
-const CountUpNumber = ({ target, pad = false, active, reduced }) => {
-  const [val, setVal] = useState(reduced ? target : 0);
+const CountUpNumber = ({ target, pad = false, active, reduced, animateOnMount = false }) => {
+  const safeTarget = Number.isFinite(target) ? target : 0;
+  const [val, setVal] = useState(safeTarget);
 
   useEffect(() => {
-    if (reduced) {
-      setVal(target);
+    if (reduced || !animateOnMount) {
+      setVal(safeTarget);
       return;
     }
     if (!active) return;
@@ -38,26 +39,25 @@ const CountUpNumber = ({ target, pad = false, active, reduced }) => {
     const tick = (now) => {
       const t = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - t, 3);
-      setVal(Math.round(eased * target));
+      setVal(Math.round(eased * safeTarget));
       if (t < 1) rafId = requestAnimationFrame(tick);
     };
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [target, active, reduced]);
+  }, [safeTarget, active, reduced, animateOnMount]);
 
   return pad ? String(val).padStart(2, '0') : String(val);
 };
 
+const CUTOUT_SOURCES = ['/hero-cutout-gta6.png', '/hero-cutout.png', '/hero-pic.jpeg', '/profile.png'];
+
 const Hero = ({ replayTrigger = 0, onReplayOpening }) => {
   const prefersReduced = useReducedMotion();
   const isInitialRenderRef = useRef(true);
-  const [showOpening, setShowOpening] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-    const hash = window.location.hash;
-    const hasSectionHash = Boolean(hash && hash !== '#home');
-    return window.scrollY <= 40 && !hasSectionHash;
-  });
+  // Render hero immediately on first load; opening curtain only plays when explicitly replayed.
+  const [showOpening, setShowOpening] = useState(false);
+  const [cutoutIdx, setCutoutIdx] = useState(0);
+  const [bgFailed, setBgFailed] = useState(false);
 
   const heroRef = useRef(null);
   const particlesRef = useRef(null);
@@ -69,17 +69,17 @@ const Hero = ({ replayTrigger = 0, onReplayOpening }) => {
   const photoY = useTransform(scrollYProgress, [0, 1], ['0%', prefersReduced ? '0%' : '12%']);
   const photoScale = useTransform(scrollYProgress, [0, 1], [1.02, prefersReduced ? 1.02 : 1.08]);
 
-  // Interruptible opening curtain
+  // Interruptible opening curtain (only triggered when user clicks replay)
   useEffect(() => {
     if (isInitialRenderRef.current) {
       isInitialRenderRef.current = false;
-      if (!showOpening) return;
-    } else if (prefersReduced) {
+      return;
+    }
+    if (prefersReduced || replayTrigger <= 0) {
       setShowOpening(false);
       return;
-    } else {
-      setShowOpening(true);
     }
+    setShowOpening(true);
 
     const timer = setTimeout(() => setShowOpening(false), 1400);
     const skipOnInput = (e) => {
@@ -158,10 +158,20 @@ const Hero = ({ replayTrigger = 0, onReplayOpening }) => {
     };
   }, [prefersReduced]);
 
+  const safeGreeting = profileConfig?.greeting || "HELLO, I’M";
+  const safeRole = profileConfig?.role || 'FULL-STACK DEVELOPER • CREATIVE ENGINEER';
+  const safeSummary =
+    profileConfig?.heroSummary ||
+    'I build practical digital products, immersive interfaces, and technology solutions that turn ideas into meaningful experiences.';
+  const safeStatus =
+    profileConfig?.status || 'Available for internships, placements, freelance work, and collaborations';
+  const safeEmail = profileConfig?.email || 'haswinsinghak@gmail.com';
+  const safeSocials = profileConfig?.socials || {};
+
   const stats = [
-    { value: projects.length, pad: true, label: 'Projects built' },
-    { value: experiences.length, pad: true, label: 'Technical communities' },
-    { value: certifications.length, pad: false, label: 'Verified certifications' },
+    { value: Array.isArray(projects) ? projects.length : 0, pad: true, label: 'Projects built' },
+    { value: Array.isArray(experiences) ? experiences.length : 0, pad: true, label: 'Technical communities' },
+    { value: Array.isArray(certifications) ? certifications.length : 0, pad: false, label: 'Verified certifications' },
   ];
 
   return (
@@ -225,7 +235,7 @@ const Hero = ({ replayTrigger = 0, onReplayOpening }) => {
               transition={{ duration: 0.3, delay: 0.35 }}
               className="font-label text-xs uppercase tracking-[0.26em] text-[#D3FBFF] mt-2"
             >
-              {profileConfig.role}
+              {safeRole}
             </motion.p>
 
             <button
@@ -242,17 +252,20 @@ const Hero = ({ replayTrigger = 0, onReplayOpening }) => {
       {/* BACKGROUND: Blazing GTA 6 Sunset Atmosphere + Real Cutout Backdrop */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <motion.div style={{ y: photoY, scale: photoScale }} className="absolute inset-0">
-          <img
-            src="/hero-bg-gta6.jpg"
-            alt=""
-            aria-hidden="true"
-            decoding="async"
-            className="w-full h-[145%] -top-[20%] relative object-cover object-[50%_18%] blur-[26px] brightness-[0.86] saturate-[1.38] opacity-95"
-            style={{
-              WebkitMaskImage: 'linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%)',
-              maskImage: 'linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%)',
-            }}
-          />
+          {!bgFailed && (
+            <img
+              src="/hero-bg-gta6.jpg"
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+              onError={() => setBgFailed(true)}
+              className="w-full h-[145%] -top-[20%] relative object-cover object-[50%_18%] blur-[26px] brightness-[0.86] saturate-[1.38] opacity-95"
+              style={{
+                WebkitMaskImage: 'linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%)',
+                maskImage: 'linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%)',
+              }}
+            />
+          )}
         </motion.div>
 
         {/* GTA 6 Cobalt -> Hot Magenta -> Coral -> Sunset Orange -> Deep Plum Grade */}
@@ -348,21 +361,24 @@ const Hero = ({ replayTrigger = 0, onReplayOpening }) => {
           </div>
 
           <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 20, scale: 0.98 }}
-            animate={!showOpening ? { opacity: 1, y: 0, scale: 1 } : undefined}
-            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            initial={false}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="pointer-events-none relative -mt-20 sm:-mt-28 lg:mt-0 lg:absolute lg:inset-x-0 lg:bottom-0 z-[10] flex justify-center items-end"
           >
             <div className="relative w-[94%] sm:w-[76%] lg:w-[66%] max-w-[820px]">
               <div className="hero-gta-sun-halo" aria-hidden="true" />
-              <img
-                src="/hero-cutout-gta6.png"
-                alt="Haswin Singh A K looking out at the sunset coast"
-                fetchPriority="high"
-                loading="eager"
-                decoding="async"
-                className="hero-gta-cutout w-full h-auto block select-none"
-              />
+              {cutoutIdx < CUTOUT_SOURCES.length && (
+                <img
+                  src={CUTOUT_SOURCES[cutoutIdx]}
+                  alt="Haswin Singh A K looking out at the sunset coast"
+                  fetchpriority="high"
+                  loading="eager"
+                  decoding="async"
+                  onError={() => setCutoutIdx((idx) => idx + 1)}
+                  className="hero-gta-cutout w-full h-auto block select-none"
+                />
+              )}
             </div>
           </motion.div>
         </div>
@@ -370,13 +386,13 @@ const Hero = ({ replayTrigger = 0, onReplayOpening }) => {
         <div className="relative z-20 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end w-full lg:pt-48">
           {/* LEFT: Personal Intro, Role, Narrative, CTAs & Truthful Stats */}
           <motion.div
-            initial={prefersReduced ? false : { opacity: 0, filter: 'blur(8px)', x: -14 }}
-            animate={!showOpening ? { opacity: 1, filter: 'blur(0px)', x: 0 } : undefined}
-            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            initial={false}
+            animate={{ opacity: 1, filter: 'blur(0px)', x: 0 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5 flex flex-col items-start"
           >
             <span className="font-label text-xs sm:text-[13px] uppercase tracking-[0.26em] text-[#00F0FF] mb-2">
-              {profileConfig.greeting}
+              {safeGreeting}
             </span>
 
             <h1
@@ -388,11 +404,11 @@ const Hero = ({ replayTrigger = 0, onReplayOpening }) => {
             </h1>
 
             <p className="font-label text-xs sm:text-[13px] uppercase tracking-[0.18em] text-[#FFB59D] mt-3 mb-3">
-              {profileConfig.role}
+              {safeRole}
             </p>
 
             <p className="text-sm sm:text-base text-[#E4DCF4] leading-relaxed max-w-md mb-5 drop-shadow-[0_2px_10px_rgba(6,7,13,0.9)]">
-              {profileConfig.heroSummary}
+              {safeSummary}
             </p>
 
             <div className="flex flex-wrap items-center gap-3 mb-6">
@@ -414,6 +430,7 @@ const Hero = ({ replayTrigger = 0, onReplayOpening }) => {
                       pad={stat.pad}
                       active={!showOpening}
                       reduced={Boolean(prefersReduced)}
+                      animateOnMount={replayTrigger > 0}
                     />
                   </p>
                   <p className="font-label text-[10px] sm:text-[11px] uppercase tracking-[0.12em] text-[#D4CBE8] mt-1 leading-snug">
@@ -429,9 +446,9 @@ const Hero = ({ replayTrigger = 0, onReplayOpening }) => {
 
           {/* RIGHT: Compact "Right now" Panel (Positioned cleanly to right of portrait) */}
           <motion.div
-            initial={prefersReduced ? false : { opacity: 0, filter: 'blur(8px)', x: 14 }}
-            animate={!showOpening ? { opacity: 1, filter: 'blur(0px)', x: 0 } : undefined}
-            transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            initial={false}
+            animate={{ opacity: 1, filter: 'blur(0px)', x: 0 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-4 flex flex-col items-stretch lg:items-end justify-end"
           >
             <div className="w-full max-w-sm rounded-2xl glass-card bg-[#0B091A]/85 p-5 border border-[#00F0FF]/25 shadow-[0_24px_60px_rgba(3,4,12,0.8)]">
@@ -479,7 +496,7 @@ const Hero = ({ replayTrigger = 0, onReplayOpening }) => {
                       Availability
                     </dt>
                     <dd className="text-[#D4CBE8] leading-snug mt-0.5">
-                      {profileConfig.status}
+                      {safeStatus}
                     </dd>
                   </div>
                 </div>
@@ -507,7 +524,7 @@ const Hero = ({ replayTrigger = 0, onReplayOpening }) => {
 
             <div className="flex items-center gap-2">
               <a
-                href={profileConfig.socials.github}
+                href={safeSocials.github || 'https://github.com/Haswinsingh'}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
@@ -516,7 +533,7 @@ const Hero = ({ replayTrigger = 0, onReplayOpening }) => {
                 <Github size={16} aria-hidden="true" />
               </a>
               <a
-                href={profileConfig.socials.linkedin}
+                href={safeSocials.linkedin || 'https://www.linkedin.com/in/haswin-singh-a-k-33266a328'}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
@@ -525,14 +542,14 @@ const Hero = ({ replayTrigger = 0, onReplayOpening }) => {
                 <Linkedin size={16} aria-hidden="true" />
               </a>
               <a
-                href={`mailto:${profileConfig.email}`}
+                href={`mailto:${safeEmail}`}
                 aria-label="Email"
                 className="w-10 h-10 sm:w-9 sm:h-9 rounded-lg bg-[#0E1124]/90 border border-white/12 hover:border-[#FF7B29] text-[#D4CBE8] hover:text-[#FF7B29] flex items-center justify-center transition-colors"
               >
                 <Mail size={16} aria-hidden="true" />
               </a>
               <a
-                href={profileConfig.socials.instagram}
+                href={safeSocials.instagram || 'https://www.instagram.com/_haswin_812_'}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"

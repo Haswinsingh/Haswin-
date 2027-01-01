@@ -12,6 +12,7 @@ import Experience from './components/Experience';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import CursorGrid from './components/CursorGrid';
+import ErrorBoundary from './components/ErrorBoundary';
 
 function ScrollRail() {
   const prefersReduced = useReducedMotion();
@@ -58,42 +59,66 @@ function App() {
       <div className="app min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
         <div className="global-background" aria-hidden="true">
           <div className="cursor-grid-layer">
-            <CursorGrid
-              cellSize={isMobile ? 120 : 80}
-              color="#00F0FF"
-              radius={isMobile ? 90 : 150}
-              falloff="smooth"
-              holdTime={320}
-              fadeDuration={isMobile ? 320 : 650}
-              lineWidth={0.9}
-              maxOpacity={isMobile ? 0.08 : 0.14}
-              fillOpacity={0.01}
-              gridOpacity={0.018}
-              cellRadius={8}
-              clickPulse={false}
-            />
+            <ErrorBoundary fallback={null}>
+              <CursorGrid
+                cellSize={isMobile ? 120 : 80}
+                color="#00F0FF"
+                radius={isMobile ? 90 : 150}
+                falloff="smooth"
+                holdTime={320}
+                fadeDuration={isMobile ? 320 : 650}
+                lineWidth={0.9}
+                maxOpacity={isMobile ? 0.08 : 0.14}
+                fillOpacity={0.01}
+                gridOpacity={0.018}
+                cellRadius={8}
+                clickPulse={false}
+              />
+            </ErrorBoundary>
           </div>
           <div className="absolute inset-0 film-grain opacity-[0.16] pointer-events-none" />
         </div>
 
         <div className="site-content">
           <ScrollRail />
-          <Navbar onReplayOpening={handleReplayOpening} />
+          <ErrorBoundary fallback={null}>
+            <Navbar onReplayOpening={handleReplayOpening} />
+          </ErrorBoundary>
           <main id="main-content" tabIndex={-1} className="focus:outline-none">
-            <Hero
-              replayTrigger={replayTrigger}
-              onReplayOpening={handleReplayOpening}
-            />
-            <About />
-            <WhatIBuild />
-            <Projects />
-            <Skills />
-            <Achievements />
-            <Certifications />
-            <Experience />
-            <Contact />
+            <ErrorBoundary fallbackMessage="Hero section could not be rendered.">
+              <Hero
+                replayTrigger={replayTrigger}
+                onReplayOpening={handleReplayOpening}
+              />
+            </ErrorBoundary>
+            <ErrorBoundary fallbackMessage="About section could not be rendered.">
+              <About />
+            </ErrorBoundary>
+            <ErrorBoundary fallbackMessage="Work section could not be rendered.">
+              <WhatIBuild />
+            </ErrorBoundary>
+            <ErrorBoundary fallbackMessage="Projects section could not be rendered.">
+              <Projects />
+            </ErrorBoundary>
+            <ErrorBoundary fallbackMessage="Toolkit section could not be rendered.">
+              <Skills />
+            </ErrorBoundary>
+            <ErrorBoundary fallbackMessage="Achievements section could not be rendered.">
+              <Achievements />
+            </ErrorBoundary>
+            <ErrorBoundary fallbackMessage="Certifications section could not be rendered.">
+              <Certifications />
+            </ErrorBoundary>
+            <ErrorBoundary fallbackMessage="Journey section could not be rendered.">
+              <Experience />
+            </ErrorBoundary>
+            <ErrorBoundary fallbackMessage="Contact section could not be rendered.">
+              <Contact />
+            </ErrorBoundary>
           </main>
-          <Footer />
+          <ErrorBoundary fallback={null}>
+            <Footer />
+          </ErrorBoundary>
         </div>
       </div>
     </MotionConfig>

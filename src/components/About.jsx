@@ -6,26 +6,28 @@ import SectionHeader from './SectionHeader';
 
 const About = () => {
   const prefersReduced = useReducedMotion();
+  const [profileImgIdx, setProfileImgIdx] = React.useState(0);
+  const profileSources = ['/profile.png', '/hero-pic.jpeg'];
   const infoCards = [
     {
       icon: <MapPin size={16} className="text-[#FF7B29]" aria-hidden="true" />,
       label: 'Based in',
-      value: profileConfig.location,
+      value: profileConfig?.location || 'Chennai, Tamil Nadu, India',
     },
     {
       icon: <GraduationCap size={16} className="text-[#00F0FF]" aria-hidden="true" />,
       label: 'Studying',
-      value: profileConfig.degree,
+      value: profileConfig?.degree || 'Computer Science Engineering',
     },
     {
       icon: <Target size={16} className="text-[#FF2E7E]" aria-hidden="true" />,
       label: 'Focus',
-      value: profileConfig.focus,
+      value: profileConfig?.focus || 'Full-stack development, UI/UX, AI, and embedded systems',
     },
     {
       icon: <Briefcase size={16} className="text-[#FFB59D]" aria-hidden="true" />,
       label: 'Open to',
-      value: profileConfig.openTo,
+      value: profileConfig?.openTo || 'Internships, placements, freelance projects, and collaborations',
     },
   ];
 
@@ -57,13 +59,16 @@ const About = () => {
           >
             <div className="relative rounded-2xl p-[1px] bg-gradient-to-br from-[#FF7B29]/55 via-[#FF2E7E]/45 to-[#00F0FF]/55 shadow-[0_26px_65px_rgba(3,4,12,0.7)]">
               <div className="relative rounded-[15px] overflow-hidden bg-[#0E1124] aspect-[4/4.2]">
-                <img
-                  src="/profile.png"
-                  alt="Haswin Singh A K working on his laptop at Techno Summit 2K25"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover object-top"
-                />
+                {profileImgIdx < profileSources.length && (
+                  <img
+                    src={profileSources[profileImgIdx]}
+                    alt="Haswin Singh A K working on his laptop at Techno Summit 2K25"
+                    loading="lazy"
+                    decoding="async"
+                    onError={() => setProfileImgIdx((i) => i + 1)}
+                    className="w-full h-full object-cover object-top"
+                  />
+                )}
                 <div
                   className="absolute inset-0 pointer-events-none"
                   style={{
