@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { Award, Trophy, ExternalLink, Image as ImageIcon, X, Pause, Play } from 'lucide-react';
+import { Award, Trophy, Briefcase, ExternalLink, Image as ImageIcon, X, Pause, Play, ChevronDown, ChevronUp } from 'lucide-react';
 import { achievements } from '../data/achievements';
 import { useDialogFocus } from '../hooks/useDialogFocus';
 import SectionHeader from './SectionHeader';
@@ -17,7 +17,11 @@ const EditorialAchievementCard = ({ item, index, onPreviewImage }) => {
   const [imgIdx, setImgIdx] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [hoverPaused, setHoverPaused] = useState(false);
-  const images = item.images || [];
+  const [expanded, setExpanded] = useState(false);
+  const images = (item.images || []).map((img) =>
+    typeof img === 'string' ? { src: img, alt: `${item.title} preview` } : img
+  );
+  const activeImg = images[imgIdx];
 
   useEffect(() => {
     if (prefersReduced || images.length <= 1 || isPaused || hoverPaused) return;
@@ -27,7 +31,9 @@ const EditorialAchievementCard = ({ item, index, onPreviewImage }) => {
     return () => clearInterval(timer);
   }, [images.length, prefersReduced, isPaused, hoverPaused]);
 
-  const org = item.subtitle || orgMap[item.id] || 'Recognition';
+  const org = item.organization || item.subtitle || orgMap[item.id] || 'Recognition';
+  const chips = item.highlights || item.tags || [];
+  const timeframe = item.date || item.year;
 
   return (
     <motion.article
@@ -51,8 +57,8 @@ const EditorialAchievementCard = ({ item, index, onPreviewImage }) => {
         {images.length > 0 ? (
           <>
             <img
-              src={images[imgIdx]}
-              alt={`${item.title} preview`}
+              src={activeImg.src}
+              alt={activeImg.alt}
               loading="lazy"
               decoding="async"
               className="w-full h-full object-contain p-3 transition-transform duration-500 group-hover:scale-[1.03]"
@@ -100,7 +106,9 @@ const EditorialAchievementCard = ({ item, index, onPreviewImage }) => {
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--pill-bg)] border border-[#00F0FF]/35 font-label text-[10px] uppercase tracking-[0.16em] text-[#00F0FF]">
-              {item.iconName === 'Trophy' ? (
+              {item.category === 'INTERNSHIP' ? (
+                <Briefcase size={12} aria-hidden="true" />
+              ) : item.iconName === 'Trophy' || item.category === 'HACKATHON' ? (
                 <Trophy size={12} aria-hidden="true" />
               ) : (
                 <Award size={12} aria-hidden="true" />
@@ -108,9 +116,9 @@ const EditorialAchievementCard = ({ item, index, onPreviewImage }) => {
               {item.category}
             </span>
 
-            {item.year && (
+            {timeframe && (
               <span className="font-label text-xs text-[#FF7B29] tabular-nums">
-                {item.year}
+                {timeframe}
               </span>
             )}
           </div>
@@ -124,12 +132,30 @@ const EditorialAchievementCard = ({ item, index, onPreviewImage }) => {
           <p className="text-sm text-[#D4CBE8] leading-relaxed">
             {item.description}
           </p>
+
+          {item.details && (
+            <AnimatePresence initial={false}>
+              {expanded && (
+                <motion.div
+                  initial={prefersReduced ? false : { opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={prefersReduced ? { opacity: 0 } : { opacity: 0, height: 0 }}
+                  transition={{ duration: prefersReduced ? 0.01 : 0.22 }}
+                  className="overflow-hidden"
+                >
+                  <p className="mt-3 pt-3 border-t border-white/10 text-xs sm:text-sm text-[#D4CBE8] leading-relaxed">
+                    {item.details}
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          )}
         </div>
 
         <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-          {item.highlights && item.highlights.length > 0 ? (
+          {chips.length > 0 ? (
             <div className="flex flex-wrap gap-2">
-              {item.highlights.map((hl) => (
+              {chips.map((hl) => (
                 <span
                   key={hl}
                   className="font-label text-[10px] px-2.5 py-1 rounded-md bg-[#06070D]/70 border border-white/10 text-[#D4CBE8]"
@@ -144,26 +170,60 @@ const EditorialAchievementCard = ({ item, index, onPreviewImage }) => {
             </span>
           )}
 
-          {item.link ? (
-            <a
-              href={item.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-outline min-h-[40px] text-[11px]"
-            >
-              View Certificate
-              <ExternalLink size={13} aria-hidden="true" />
-            </a>
-          ) : images.length > 0 ? (
-            <button
-              type="button"
-              onClick={() => onPreviewImage({ src: images[imgIdx], title: item.title })}
-              className="btn-outline min-h-[40px] text-[11px]"
-            >
-              <ImageIcon size={13} aria-hidden="true" />
-              View Award Photo
-            </button>
-          ) : null}
+          <div className="flex flex-wrap items-center gap-2">
+            {item.details && (
+              <button
+                type="button"
+                onClick={() => setExpanded((prev) => !prev)}
+                aria-expanded={expanded}
+                className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl bg-[#06070D]/80 border border-white/15 hover:border-[#00F0FF] font-label text-[11px] uppercase tracking-[0.12em] text-[#D4CBE8] hover:text-[#00F0FF] transition-colors"
+              >
+                {expanded ? (
+                  <>
+                    Hide Details <ChevronUp size={14} aria-hidden="true" />
+                  </>
+                ) : (
+                  <>
+                    View Details <ChevronDown size={14} aria-hidden="true" />
+                  </>
+                )}
+              </button>
+            )}
+
+            {activeImg && (
+              <button
+                type="button"
+                onClick={() => onPreviewImage({ src: activeImg.src, title: item.title, alt: activeImg.alt })}
+                className="btn-outline min-h-[40px] text-[11px]"
+              >
+                <ImageIcon size={13} aria-hidden="true" />
+                {item.link || item.linkedinUrl ? 'Zoom Photo' : 'View Award Photo'}
+              </button>
+            )}
+
+            {item.linkedinUrl ? (
+              <a
+                href={item.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View LinkedIn post for ${item.title} (opens in new tab)`}
+                className="btn-outline min-h-[40px] text-[11px]"
+              >
+                View LinkedIn Post
+                <ExternalLink size={13} aria-hidden="true" />
+              </a>
+            ) : item.link ? (
+              <a
+                href={item.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline min-h-[40px] text-[11px]"
+              >
+                View Certificate
+                <ExternalLink size={13} aria-hidden="true" />
+              </a>
+            ) : null}
+          </div>
         </div>
       </div>
     </motion.article>
@@ -183,7 +243,7 @@ const Achievements = () => {
           eyebrow="AWARDS & MILESTONES // 07"
           titleLead="RECOGNITION AND"
           titleAccent="HIGHLIGHTS."
-          description="Awards and competition finishes across engineering, volunteering, and hackathons."
+          description="Awards, internships, and competition finishes across engineering, volunteering, and hackathons."
         />
 
         <div className="space-y-6">
@@ -225,7 +285,7 @@ const Achievements = () => {
                   </button>
                   <img
                     src={lightbox.src}
-                    alt={lightbox.title}
+                    alt={lightbox.alt || lightbox.title}
                     className="w-full max-h-[78vh] object-contain rounded-xl"
                   />
                   <p className="font-label text-xs text-center text-[#D4CBE8] mt-3">
