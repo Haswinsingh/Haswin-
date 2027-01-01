@@ -72,6 +72,15 @@ const Certifications = () => {
                 transition={{ duration: 0.4, delay: idx * 0.06 }}
                 className="relative rounded-2xl glass-card border border-[#00F0FF]/25 hover:border-[#FF7B29]/60 transition-colors p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5 overflow-hidden group"
               >
+                {logo && (
+                  <img
+                    src={logo}
+                    alt={`${cert.issuer} watermark`}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute -right-4 -bottom-4 w-32 h-32 object-contain opacity-[0.07] group-hover:opacity-[0.13] transition-opacity pointer-events-none"
+                  />
+                )}
                 <div className="flex items-start gap-4 relative z-10">
                   <div className="w-14 h-14 rounded-2xl bg-[#06070D]/80 border border-white/12 p-2.5 flex items-center justify-center shrink-0">
                     {logo ? (
