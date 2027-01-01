@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <ellipse cx="32" cy="24" rx="26" ry="15" stroke="#2D8CFF" stroke-width="3.2"/>
+  <path fill="#2D8CFF" d="M13.5 18.2h37v4.2c-4.5-1.1-9.6-1.6-14.8-1.6v14.8h-7.4V20.8c-5.2 0-10.3.5-14.8 1.6v-4.2z"/>
+  <text x="32" y="54" text-anchor="middle" fill="#2D8CFF" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="13" letter-spacing="2.2">TATA</text>
+</svg>

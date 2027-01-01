@@ -6,12 +6,16 @@ import './CertificationCarousel.css';
 import googleLogo from '../assets/logos/google.svg';
 import mongodbLogo from '../assets/logos/mongodb.svg';
 import ulsaLogo from '../assets/logos/ulsa.svg';
+import tataLogo from '../assets/logos/tata.svg';
+import awsLogo from '../assets/logos/aws.svg';
 
 const getIssuerLogo = (issuer = "") => {
   const normalized = issuer.toLowerCase();
   if (normalized.includes("google")) return googleLogo;
   if (normalized.includes("mongodb")) return mongodbLogo;
   if (normalized.includes("latino") || normalized.includes("ulsa")) return ulsaLogo;
+  if (normalized.includes("tata")) return tataLogo;
+  if (normalized.includes("amazon") || normalized.includes("aws")) return awsLogo;
   return null;
 };
 
